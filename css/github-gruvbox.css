@@ -1,12 +1,12 @@
 /* ==UserStyle==
- @name           Github GruvBox Extended+
- @namespace      github
- @version        2.1.1
- @description    A GruvBox theme for GitHub.
- @license        CC0
- @author         Kloud
- @homepageURL    https://github.com/dgudim/themes
- ==/UserStyle== */
+@name           Github GruvBox Extended+
+@namespace      github
+@version        3.1.2
+@description    A GruvBox theme for GitHub, built on GitHub's current Primer design tokens.
+@license        CC0
+@author         Kloud
+@homepageURL    https://github.com/dgudim/themes
+==/UserStyle== */
 
 @-moz-document domain("github.com") {
 
@@ -14,7 +14,6 @@
 	:root {
 		--gruv-bg0_h: #1d2021;
 		--gruv-bg0_s: #32302f;
-
 		--gruv-bg0: #282828;
 		--gruv-bg1: #3c3836;
 		--gruv-bg2: #504945;
@@ -31,219 +30,424 @@
 
 		--gruv-red-light: #fb4934;
 		--gruv-red-dark: #cc241d;
-
 		--gruv-orange-light: #fe8019;
 		--gruv-orange-dark: #d65d0e;
-
 		--gruv-yellow-light: #fabd2f;
 		--gruv-yellow-dark: #d79921;
-
 		--gruv-green-light: #b8bb26;
 		--gruv-green-dark: #98971a;
-
 		--gruv-aqua-light: #8ec07c;
 		--gruv-aqua-dark: #689d6a;
-
 		--gruv-blue-light: #83a598;
 		--gruv-blue-dark: #458588;
-
 		--gruv-purple-light: #d3869b;
 		--gruv-purple-dark: #b16286;
 	}
 
-	/* General */
-	html {
-		background-color: var(--gruv-bg0) !important;
-	}
+	/* GitHub colours (everything else is built from these) */
+	:root,
+	[data-color-mode] {
+		color-scheme: dark;
 
-	div[data-target="react-app.reactRoot"] > div {
-		background-color: var(--gruv-bg0) !important;
-	}
+		/* Backgrounds */
+		--bgColor-default: var(--gruv-bg0) !important;
+		--bgColor-muted: var(--gruv-bg0_s) !important;
+		--bgColor-inset: var(--gruv-bg0_h) !important;
+		--bgColor-disabled: var(--gruv-bg1) !important;
+		--bgColor-black: var(--gruv-bg0_h) !important;
 
-	body {
-		--dashboard-bgColor: var(--gruv-bg0_h) !important;
-
-		--diffBlob-addition-bgColor-line: #8ec07c20 !important;
-		--diffBlob-addition-bgColor-num: #39583af0 !important;
-		--diffBlob-deletion-bgColor-line: #fb493420 !important;
-
-		--color-canvas-default: var(--gruv-bg0) !important;
-		--color-canvas-inset: var(--gruv-bg0_h) !important;
-
-		--color-canvas-overlay: var(--gruv-bg0_s) !important;
-		--color-canvas-subtle: var(--gruv-bg0_s) !important;
-		--selectMenu-borderColor: var(--gruv-bg2) !important;
-
-		--overlay-backdrop-bgColor: #00000033 !important;
-		--menu-bgColor-active: var(--gruv-bg2) !important;
-		--overlay-bgColor: var(--gruv-bg0_h) !important;
-		--bgColor-muted: var(--color-canvas-subtle) !important;
-		--bgColor-inset: var(--color-canvas-inset) !important;
-		--bgColor-default: var(--color-canvas-default) !important;
+		/* Badges, counters, checkboxes and tooltips get dark text, so their fills are bright */
+		--bgColor-emphasis: var(--gruv-fg3) !important;
+		--bgColor-neutral-emphasis: var(--gruv-fg4) !important;
 		--bgColor-accent-emphasis: var(--gruv-red-light) !important;
+		--bgColor-success-emphasis: var(--gruv-green-dark) !important;
+		--bgColor-attention-emphasis: var(--gruv-yellow-dark) !important;
+		--bgColor-severe-emphasis: var(--gruv-orange-light) !important;
+		--bgColor-danger-emphasis: var(--gruv-red-light) !important;
+		--bgColor-done-emphasis: var(--gruv-purple-light) !important;
+		--bgColor-sponsors-emphasis: var(--gruv-purple-light) !important;
+
+		--bgColor-neutral-muted: #92837433 !important;
 		--bgColor-accent-muted: var(--gruv-bg1) !important;
-		--bgColor-emphasis: var(--gruv-bg2) !important;
+		--bgColor-success-muted: #98971a33 !important;
+		--bgColor-attention-muted: #d7992133 !important;
+		--bgColor-severe-muted: #d65d0e33 !important;
+		--bgColor-danger-muted: #fb493426 !important;
+		--bgColor-done-muted: #b1628633 !important;
+		--bgColor-sponsors-muted: #d3869b26 !important;
+
+		--overlay-bgColor: var(--gruv-bg0_h) !important;
+		--overlay-backdrop-bgColor: #1d202199 !important;
+		--selection-bgColor: #665c54b3 !important;
+		--skeletonLoader-bgColor: #92837433 !important;
+
+		/* Text */
+		--fgColor-default: var(--gruv-fg1) !important;
+		--fgColor-muted: var(--gruv-blue-light) !important;
+		--fgColor-neutral: var(--gruv-fg4) !important;
+		--fgColor-disabled: var(--gruv-bg4) !important;
+		--fgColor-onEmphasis: var(--gruv-bg0_h) !important;
+		--fgColor-black: var(--gruv-bg0_h) !important;
+		--fgColor-onInverse: var(--gruv-bg0_h) !important;
 		--fgColor-link: var(--gruv-aqua-light) !important;
-		--fgColor-open: var(--color-accent-fg) !important;
-		--bgColor-open-emphasis: var(--gruv-green-dark) !important;
+		--fgColor-accent: var(--gruv-green-light) !important;
+		--fgColor-success: var(--gruv-green-light) !important;
+		--fgColor-attention: var(--gruv-yellow-light) !important;
+		--fgColor-severe: var(--gruv-orange-light) !important;
+		--fgColor-danger: var(--gruv-red-light) !important;
 		--fgColor-done: var(--gruv-purple-light) !important;
-		--bgColor-done-emphasis: var(--gruv-purple-dark) !important;
+		--fgColor-sponsors: var(--gruv-purple-light) !important;
 
-		--color-accent-fg: var(--gruv-green-light) !important;
-		--button-default-fgColor-rest: var(--gruv-fg0) !important;
-		--button-primary-fgColor-disabled: var(--gruv-fg3) !important;
-		--fgColor-accent: var(--color-accent-fg) !important;
-		--fgColor-onEmphasis: var(--gruv-fg0) !important;
-		--color-fg-default: var(--gruv-fg1) !important;
-		--fgColor-default: var(--color-fg-default) !important;
-		--color-fg-muted: var(--gruv-blue-light) !important;
-		--fgColor-muted: var(--color-fg-muted) !important;
-		--color-fg-subtle: var(--gruv-aqua-dark) !important;
-		--fgColor-subtle: var(--color-fg-subtle) !important;
-		--color-primer-fg-disabled: var(--gruv-gray) !important;
-
-		--color-header-bg: var(--gruv-bg0_h) !important;
-		--color-header-logo: var(--gruv-fg2) !important;
-		--color-header-text: var(--gruv-red-light) !important;
-		--color-header-search-bg: var(--gruv-bg0) !important;
-		--color-header-search-border: var(--gruv-bg1) !important;
-
-		--color-page-header-bg: var(--gruv-bg) !important;
-
-		--color-border-muted: var(--gruv-bg2) !important;
-		--borderColor-muted: var(--color-border-muted) !important;
-		--borderColor-accent-muted: var(--color-border-muted) !important;
-		--boxShadow-thin: var(--gruv-green-dark) !important;
-		--borderColor-open-emphasis: var(--gruv-green-dark) !important;
-		--color-border-default: var(--gruv-bg1) !important;
-		--borderColor-default: var(--color-border-default) !important;
-		--control-borderColor-rest: var(--gruv-bg2) !important;
-		--focus-outlineColor: var(--gruv-green-dark) !important;
+		/* Borders */
+		--borderColor-default: var(--gruv-bg2) !important;
+		--borderColor-muted: var(--gruv-bg1) !important;
+		--borderColor-emphasis: var(--gruv-bg3) !important;
+		--borderColor-disabled: #50494580 !important;
+		--borderColor-translucent: #ebdbb21a !important;
 		--borderColor-accent-emphasis: var(--gruv-green-dark) !important;
-		--underlineNav-borderColor-active: var(--gruv-orange-light) !important;
-		--color-notifications-row-read-bg: var(--gruv-bg0_h) !important;
+		--borderColor-accent-muted: var(--gruv-bg2) !important;
+		--borderColor-success-emphasis: var(--gruv-green-dark) !important;
+		--borderColor-success-muted: #98971a66 !important;
+		--borderColor-attention-emphasis: var(--gruv-yellow-dark) !important;
+		--borderColor-attention-muted: #d7992166 !important;
+		--borderColor-severe-emphasis: var(--gruv-orange-dark) !important;
+		--borderColor-severe-muted: #d65d0e66 !important;
+		--borderColor-danger-emphasis: var(--gruv-red-dark) !important;
+		--borderColor-danger-muted: #fb493466 !important;
+		--borderColor-done-emphasis: var(--gruv-purple-dark) !important;
+		--borderColor-done-muted: #b1628666 !important;
+		--borderColor-sponsors-emphasis: var(--gruv-purple-dark) !important;
+		--borderColor-sponsors-muted: #d3869b66 !important;
 
-		--button-primary-bgColor-active: var(--gruv-green-light) !important;
-		--button-primary-bgColor-hover: var(--gruv-green-dark) !important;
-		--button-primary-bgColor-rest: var(--gruv-green-dark) !important;
+		--focus-outline-color: var(--gruv-green-dark) !important;
+		--underlineNav-borderColor-active: var(--gruv-orange-light) !important;
+
+		/* Shadows */
+		--avatar-shadow: 0 0 0 2px var(--gruv-bg0) !important;
+		--shadow-floating-small: 0 0 0 1px var(--gruv-bg2), 0 6px 12px -3px #0006, 0 6px 18px 0 #0006 !important;
+		--shadow-floating-medium: 0 0 0 1px var(--gruv-bg2), 0 8px 16px -4px #0006, 0 4px 32px -4px #0006, 0 24px 48px -12px #0006 !important;
+		--shadow-floating-large: 0 0 0 1px var(--gruv-bg2), 0 24px 48px 0 #000a !important;
+		--shadow-floating-xlarge: 0 0 0 1px var(--gruv-bg2), 0 32px 64px 0 #000a !important;
+
+		/* Header */
+		--header-bgColor: var(--gruv-bg0_h) !important;
+		--header-fgColor-default: var(--gruv-fg3) !important;
+		--header-fgColor-logo: var(--gruv-fg2) !important;
+		--header-borderColor-divider: var(--gruv-bg2) !important;
+		--headerSearch-bgColor: var(--gruv-bg0) !important;
+		--headerSearch-borderColor: var(--gruv-bg1) !important;
+
+		/* Header when logged out */
+		--brand-color-canvas-default: var(--gruv-bg0_h) !important;
+		--brand-color-canvas-subtle: var(--gruv-bg0_s) !important;
+		--brand-color-text-default: var(--gruv-fg1) !important;
+		--brand-color-text-muted: var(--gruv-fg4) !important;
+		--brand-color-border-default: var(--gruv-bg3) !important;
+		--brand-color-border-muted: var(--gruv-bg2) !important;
+		--brand-color-success-fg: var(--gruv-green-light) !important;
+		--brand-color-accent-primary: var(--gruv-green-light) !important;
+		--brand-color-accent-secondary: var(--gruv-yellow-light) !important;
+
+		/* Buttons and inputs */
+		--control-bgColor-rest: var(--gruv-bg1) !important;
+		--control-bgColor-hover: var(--gruv-bg2) !important;
+		--control-bgColor-active: var(--gruv-bg3) !important;
+		--control-borderColor-rest: var(--gruv-bg4) !important;
+		--control-transparent-bgColor-hover: #a8998420 !important;
+		--control-transparent-bgColor-active: #a899842e !important;
+		--control-transparent-bgColor-selected: #a8998420 !important;
+		--control-checked-bgColor-hover: color-mix(in srgb, var(--gruv-red-light) 85%, var(--gruv-fg0)) !important;
+		--control-checked-bgColor-active: color-mix(in srgb, var(--gruv-red-light) 70%, var(--gruv-fg0)) !important;
+		--control-checked-fgColor-disabled: var(--gruv-bg0_h) !important;
+		--control-danger-fgColor-hover: var(--gruv-red-light) !important;
+		--control-danger-bgColor-active: #fb493466 !important;
+		--controlKnob-bgColor-rest: var(--gruv-bg1) !important;
+		--controlKnob-bgColor-checked: var(--gruv-fg0) !important;
+		--controlTrack-bgColor-rest: var(--gruv-bg0_h) !important;
+		--controlTrack-bgColor-hover: var(--gruv-bg1) !important;
+		--controlTrack-bgColor-active: var(--gruv-bg2) !important;
+
+		/* Default buttons */
+		--button-default-fgColor-rest: var(--gruv-fg0) !important;
+		--button-default-borderColor-hover: var(--gruv-purple-light) !important;
+		--button-default-borderColor-active: var(--gruv-purple-light) !important;
+
+		/* Green buttons */
+		--button-primary-fgColor-rest: var(--gruv-bg0_h) !important;
+		--button-primary-iconColor-rest: var(--gruv-bg0_h) !important;
+		--button-primary-bgColor-rest: color-mix(in srgb, var(--gruv-green-dark), var(--gruv-green-light)) !important;
+		--button-primary-bgColor-hover: var(--gruv-green-light) !important;
+		--button-primary-bgColor-active: var(--gruv-green-dark) !important;
+		--button-primary-borderColor-rest: var(--gruv-green-dark) !important;
 		--button-primary-bgColor-disabled: var(--gruv-bg2) !important;
-		--button-default-bgColor-disabled: var(--gruv-bg0) !important;
+		--button-primary-borderColor-disabled: var(--gruv-bg2) !important;
+		--button-primary-fgColor-disabled: var(--gruv-fg4) !important;
+
+		/* Red buttons */
+		--button-danger-fgColor-rest: var(--gruv-red-light) !important;
+		--button-danger-bgColor-rest: var(--gruv-bg0_h) !important;
+		--button-danger-borderColor-rest: var(--gruv-red-dark) !important;
+		--button-danger-bgColor-hover: var(--gruv-red-light) !important;
+		--button-danger-fgColor-hover: var(--gruv-bg0_h) !important;
+		--button-danger-iconColor-hover: var(--gruv-bg0_h) !important;
+		--button-danger-fgColor-active: var(--gruv-bg0_h) !important;
+		--button-danger-fgColor-disabled: #fb493480 !important;
+
+		--button-outline-fgColor-rest: var(--gruv-aqua-light) !important;
+		--button-outline-fgColor-hover: var(--gruv-aqua-light) !important;
+		--button-outline-fgColor-active: var(--gruv-bg0_h) !important;
+		--button-outline-bgColor-active: var(--gruv-aqua-light) !important;
+		--button-outline-fgColor-disabled: #8ec07c80 !important;
+
+		--button-inactive-bgColor: var(--gruv-bg1) !important;
+		--button-inactive-fgColor: var(--gruv-fg4) !important;
+		--button-star-iconColor: var(--gruv-yellow-light) !important;
+
+		--buttonCounter-default-bgColor-rest: var(--gruv-bg0_s) !important;
+		--buttonCounter-primary-bgColor-rest: #1d202126 !important;
+		--buttonCounter-outline-bgColor-rest: #8ec07c26 !important;
+		--buttonCounter-outline-bgColor-hover: #8ec07c26 !important;
+		--buttonCounter-danger-bgColor-rest: #fb49341a !important;
+		--buttonCounter-danger-bgColor-hover: #1d202126 !important;
+		--buttonCounter-danger-fgColor-hover: var(--gruv-bg0_h) !important;
+		--buttonKeybindingHint-default-bgColor-rest: var(--gruv-bg1) !important;
+		--buttonKeybindingHint-inactive-bgColor: var(--gruv-bg1) !important;
+		--buttonKeybindingHint-primary-borderColor-rest: #1d20211a !important;
+
+		--tooltip-bgColor: var(--gruv-fg3) !important;
+		--tooltip-fgColor: var(--gruv-bg0_h) !important;
+
 		--reactionButton-selected-bgColor-rest: var(--gruv-bg2) !important;
 		--reactionButton-selected-bgColor-hover: var(--gruv-bg3) !important;
 		--reactionButton-selected-fgColor-rest: var(--gruv-green-light) !important;
 		--reactionButton-selected-fgColor-hover: var(--gruv-green-light) !important;
-		--button-invisible-fgColor-rest: var(--gruv-fg1) !important;
-		--color-btn-text: var(--gruv-fg2) !important;
-		--color-btn-bg: var(--gruv-bg1) !important;
-		--color-btn-hover-bg: var(--gruv-bg2) !important;
-		--color-btn-active-bg: var(--gruv-bg1) !important;
-		--color-btn-active-border: var(--gruv-bg2) !important;
-		--color-btn-selected-bg: var(--gruv-bg2) !important;
-		--color-btn-selected-border: var(--gruv-bg2) !important;
-		--color-btn-focus-border: var(--gruv-bg3) !important;
 
+		/* More misc. stuff */
+		--menu-bgColor-active: var(--gruv-bg2) !important;
+		--selectMenu-bgColor-active: var(--gruv-bg1) !important;
+		--sideNav-bgColor-selected: var(--gruv-bg1) !important;
+		--timelineBadge-bgColor: var(--gruv-bg1) !important;
+		--avatarStack-fade-bgColor-default: var(--gruv-bg2) !important;
+		--avatarStack-fade-bgColor-muted: var(--gruv-bg1) !important;
+		--highlight-neutral-bgColor: #d7992166 !important;
 
-		--color-btn-border: var(--gruv-bg2) !important;
-		--button-primary-borderColor-rest: var(--color-btn-border) !important;
-		--button-primary-borderColor-disabled: var(--gruv-green-dark) !important;
-		--button-default-borderColor-rest: var(--color-btn-border) !important;
-		--color-btn-hover-border: var(--gruv-bg3) !important;
-		--button-default-bgColor-rest: var(--gruv-bg1) !important;
-		--color-btn-primary-bg: var(--gruv-purple-dark) !important;
-		--button-primary-fgColor-rest: var(--gruv-fg0_h) !important;
-		--button-default-borderColor-hover: var(--gruv-purple-light) !important;
-		--button-default-bgColor-hover: var(--gruv-bg2) !important;
-		--button-default-bgColor-selected: var(--gruv-purple-dark) !important;
-		--color-btn-primary-hover-bg: var(--gruv-purple-light) !important;
-		--color-btn-primary-active-bg: var(--gruv-purple-dark) !important;
-		--color-btn-primary-focus-bg: var(--gruv-purple-dark) !important;
-		--color-btn-primary-selected-bg: var(--gruv-purple-dark) !important;
-		--button-primary-iconColor-rest: var(--gruv-fg2) !important;
+		/* Diffs */
+		--diffBlob-additionLine-bgColor: #8ec07c20 !important;
+		--diffBlob-additionNum-bgColor: #39583a !important;
+		--diffBlob-additionWord-bgColor: #8ec07c4d !important;
+		--diffBlob-deletionLine-bgColor: #fb493420 !important;
+		--diffBlob-deletionNum-bgColor: #fb49344d !important;
+		--diffBlob-deletionWord-bgColor: #fb493466 !important;
+		--diffBlob-hunkNum-bgColor-rest: var(--gruv-bg2) !important;
 
-		--color-accent-emphasis: var(--gruv-red-light) !important;
-		--color-accent-subtle: var(--gruv-bg0_s) !important;
-		--color-fg-on-emphasis: var(--gruv-bg0_h) !important;
-		--fgColor-success: var(--color-success-emphasis) !important;
-		--borderColor-success-emphasis: var(--color-success-emphasis) !important;
-		--bgColor-success-emphasis: var(--color-success-emphasis) !important;
+		/* Contribution graph */
+		--contribution-default-bgColor-0: var(--gruv-bg1) !important;
+		--contribution-default-bgColor-1: #365237 !important;
+		--contribution-default-bgColor-2: #476b48 !important;
+		--contribution-default-bgColor-3: #578459 !important;
+		--contribution-default-bgColor-4: #689d6a !important;
+		--contribution-default-borderColor-0: transparent !important;
 
-		--color-btn-counter-bg: var(--color-accent-subtle) !important;
-		--buttonCounter-default-bgColor-rest: var(--color-accent-subtle) !important;
+		/* Syntax Highlighting (when viewing) */
+		--prettylights-syntax-comment: var(--gruv-gray) !important;
+		--prettylights-syntax-constant: var(--gruv-blue-light) !important;
+		--prettylights-syntax-constantOtherReferenceLink: var(--gruv-aqua-light) !important;
+		--prettylights-syntax-entity: var(--gruv-purple-light) !important;
+		--prettylights-syntax-entityTag: var(--gruv-aqua-light) !important;
+		--prettylights-syntax-keyword: var(--gruv-red-light) !important;
+		--prettylights-syntax-string: var(--gruv-green-light) !important;
+		--prettylights-syntax-stringRegexp: var(--gruv-aqua-light) !important;
+		--prettylights-syntax-variable: var(--gruv-yellow-light) !important;
+		--prettylights-syntax-storageModifierImport: var(--gruv-fg1) !important;
+		--prettylights-syntax-bracketHighlighterAngle: var(--gruv-gray) !important;
+		--prettylights-syntax-bracketHighlighterUnmatched: var(--gruv-red-dark) !important;
+		--prettylights-syntax-carriageReturn-text: var(--gruv-fg1) !important;
+		--prettylights-syntax-carriageReturn-bg: var(--gruv-red-dark) !important;
+		--prettylights-syntax-metaDiffRange: var(--gruv-purple-light) !important;
+		--prettylights-syntax-sublimeLinterGutterMark: var(--gruv-bg3) !important;
+		--prettylights-syntax-markup-heading: var(--gruv-blue-light) !important;
+		--prettylights-syntax-markup-list: var(--gruv-yellow-light) !important;
+		--prettylights-syntax-markup-italic: var(--gruv-fg2) !important;
+		--prettylights-syntax-markup-bold: var(--gruv-purple-light) !important;
+		--prettylights-syntax-markup-inserted-text: var(--gruv-green-light) !important;
+		--prettylights-syntax-markup-inserted-bg: #98971a33 !important;
+		--prettylights-syntax-markup-deleted-text: var(--gruv-red-light) !important;
+		--prettylights-syntax-markup-deleted-bg: #cc241d33 !important;
+		--prettylights-syntax-markup-changed-text: var(--gruv-orange-light) !important;
+		--prettylights-syntax-markup-changed-bg: #d65d0e33 !important;
+		--prettylights-syntax-markup-ignored-text: var(--gruv-fg2) !important;
+		--prettylights-syntax-markup-ignored-bg: var(--gruv-bg2) !important;
 
-		--color-btn-outline-text: var(--gruv-green-dark) !important;
-		--color-btn-outline-hover-text: var(--gruv-green-light) !important;
-		--color-btn-outline-hover-bg: var(--gruv-bg2) !important;
-		--color-btn-outline-hover-border: var(--gruv-bg3) !important;
+		/* Syntax Highlighting (when editing) */
+		--codeMirror-syntax-fgColor-comment: var(--gruv-gray) !important;
+		--codeMirror-syntax-fgColor-constant: var(--gruv-blue-light) !important;
+		--codeMirror-syntax-fgColor-entity: var(--gruv-purple-light) !important;
+		--codeMirror-syntax-fgColor-keyword: var(--gruv-red-light) !important;
+		--codeMirror-syntax-fgColor-storage: var(--gruv-red-light) !important;
+		--codeMirror-syntax-fgColor-string: var(--gruv-green-light) !important;
+		--codeMirror-syntax-fgColor-support: var(--gruv-aqua-light) !important;
+		--codeMirror-syntax-fgColor-variable: var(--gruv-yellow-light) !important;
+		--codeMirror-selection-bgColor: var(--gruv-bg2) !important;
+		--codeMirror-lineNumber-fgColor: var(--gruv-bg4) !important;
 
-		--color-icon-directory: var(--color-fg-subtle) !important;
+		/* Terminal colours (Actions logs) */
+		--ansi-black: var(--gruv-bg1) !important;
+		--ansi-blackBright: var(--gruv-gray) !important;
+		--ansi-gray: var(--gruv-gray) !important;
+		--ansi-red: var(--gruv-red-dark) !important;
+		--ansi-redBright: var(--gruv-red-light) !important;
+		--ansi-green: var(--gruv-green-dark) !important;
+		--ansi-greenBright: var(--gruv-green-light) !important;
+		--ansi-yellow: var(--gruv-yellow-dark) !important;
+		--ansi-yellowBright: var(--gruv-yellow-light) !important;
+		--ansi-blue: var(--gruv-blue-dark) !important;
+		--ansi-blueBright: var(--gruv-blue-light) !important;
+		--ansi-magenta: var(--gruv-purple-dark) !important;
+		--ansi-magentaBright: var(--gruv-purple-light) !important;
+		--ansi-cyan: var(--gruv-aqua-dark) !important;
+		--ansi-cyanBright: var(--gruv-aqua-light) !important;
+		--ansi-white: var(--gruv-fg4) !important;
+		--ansi-whiteBright: var(--gruv-fg1) !important;
 
-		--color-attention-subtle: var(--gruv-bg0_h) !important;
-		--color-attention-muted: var(--gruv-green-light) !important;
+		/* Use the user's default monospace font. */
+		--fontStack-monospace: monospace !important;
 	}
 
-	/* Syntax Highlighting (when viewing) */
-	body {
-		--color-prettylights-syntax-comment: var(--gruv-gray) !important;
-		--color-prettylights-syntax-constant: var(--gruv-blue-light) !important;
-		--color-prettylights-syntax-entity: var(--gruv-purple-light) !important;
-		--color-prettylights-syntax-storage-modifier: var(--gruv-fg1) !important;
-		--color-prettylights-syntax-entity-tag: var(--gruv-aqua-light) !important;
-		--color-prettylights-syntax-keyword: var(--gruv-red-light) !important;
-		--color-prettylights-syntax-string: var(--gruv-green-light) !important;
-		--color-prettylights-syntax-variable: var(--gruv-yellow-light) !important;
-		--color-prettylights-syntax-brackethighlighter-unmatched: var(--gruv-red-dark) !important;
-		--color-prettylights-syntax-invalid-illegal-text: var(--gruv-fg1) !important;
-		--color-prettylights-syntax-invalid-illegal-bg: var(--gruv-red-dark) !important;
-		--color-prettylights-syntax-carriage-return-text: var(--gruv-fg1) !important;
-		--color-prettylights-syntax-carriage-return-bg: var(--gruv-red-dark) !important;
-		--color-prettylights-syntax-string-regexp: var(--gruv-aqua-light) !important;
-		--color-prettylights-syntax-markup-list: var(--gruv-yellow-light) !important;
-		--color-prettylights-syntax-markup-heading: var(--gruv-blue-light) !important;
-		--color-prettylights-syntax-markup-italic: var(--gruv-fg2) !important;
-		--color-prettylights-syntax-markup-bold: var(--gruv-purple-light) !important;
-		/* Maybe I'll do the rest another day. */
+	/* Named colours for issue types, project fields and labels, generated by gen_hues.py */
+	:root {
+		--hue-red: var(--gruv-red-light);  --hue-red-d: var(--gruv-red-dark);
+		--hue-coral: color-mix(in srgb, var(--gruv-red-light) 50%, var(--gruv-orange-light));  --hue-coral-d: color-mix(in srgb, var(--gruv-red-dark) 50%, var(--gruv-orange-dark));
+		--hue-auburn: color-mix(in srgb, var(--gruv-red-light) 60%, var(--gruv-fg4));  --hue-auburn-d: color-mix(in srgb, var(--gruv-red-dark) 60%, var(--gruv-bg3));
+		--hue-brown: color-mix(in srgb, var(--gruv-orange-dark) 55%, var(--gruv-fg4));  --hue-brown-d: color-mix(in srgb, var(--gruv-orange-dark) 55%, var(--gruv-bg3));
+		--hue-orange: var(--gruv-orange-light);  --hue-orange-d: var(--gruv-orange-dark);
+		--hue-yellow: var(--gruv-yellow-light);  --hue-yellow-d: var(--gruv-yellow-dark);
+		--hue-lemon: color-mix(in srgb, var(--gruv-yellow-light) 65%, var(--gruv-green-light));  --hue-lemon-d: color-mix(in srgb, var(--gruv-yellow-dark) 65%, var(--gruv-green-dark));
+		--hue-olive: color-mix(in srgb, var(--gruv-green-dark) 70%, var(--gruv-fg3));  --hue-olive-d: color-mix(in srgb, var(--gruv-green-dark) 70%, var(--gruv-bg3));
+		--hue-lime: var(--gruv-green-light);  --hue-lime-d: var(--gruv-green-dark);
+		--hue-green: color-mix(in srgb, var(--gruv-green-light) 50%, var(--gruv-aqua-light));  --hue-green-d: color-mix(in srgb, var(--gruv-green-dark) 50%, var(--gruv-aqua-dark));
+		--hue-pine: color-mix(in srgb, var(--gruv-aqua-light) 60%, var(--gruv-green-dark));  --hue-pine-d: var(--gruv-aqua-dark);
+		--hue-teal: var(--gruv-aqua-light);  --hue-teal-d: var(--gruv-aqua-dark);
+		--hue-cyan: color-mix(in srgb, var(--gruv-aqua-light) 50%, var(--gruv-blue-light));  --hue-cyan-d: color-mix(in srgb, var(--gruv-aqua-dark) 50%, var(--gruv-blue-dark));
+		--hue-blue: var(--gruv-blue-light);  --hue-blue-d: var(--gruv-blue-dark);
+		--hue-indigo: color-mix(in srgb, var(--gruv-blue-light) 50%, var(--gruv-purple-light));  --hue-indigo-d: color-mix(in srgb, var(--gruv-blue-dark) 50%, var(--gruv-purple-dark));
+		--hue-purple: var(--gruv-purple-light);  --hue-purple-d: var(--gruv-purple-dark);
+		--hue-plum: color-mix(in srgb, var(--gruv-purple-light) 70%, var(--gruv-red-light));  --hue-plum-d: color-mix(in srgb, var(--gruv-purple-dark) 70%, var(--gruv-red-dark));
+		--hue-pink: color-mix(in srgb, var(--gruv-purple-light) 70%, var(--gruv-fg1));  --hue-pink-d: var(--gruv-purple-dark);
+		--hue-gray: var(--gruv-fg4);  --hue-gray-d: var(--gruv-gray);
 	}
 
-	/* Syntax Highlighting (when editing, barely done anything here)*/
-	body {
-		--color-codemirror-text: var(--gruv-fg1) !important;
-		--color-codemirror-bg: var(--color-canvas-default) !important;
-		--color-codemirror-gutters-bg: var(--color-canvas-default) !important;
-		--color-codemirror-guttermarker-text: var(--color-canvas-default) !important;
-		--color-codemirror-guttermarker-subtle-text: var(--gruv-bg3) !important;
-		--color-codemirror-linenumber-text: var(--gruv-bg3) !important;
-		--color-codemirror-cursor: var(--gruv-fg1) !important;
-		--color-codemirror-selection-bg: var(--gruv-bg1) !important;
-		--color-codemirror-activeline-bg: var(--gruv-bg0_h) !important;
-		--color-codemirror-lines-bg: var(--color-canvas-default) !important;
-
-		--color-codemirror-syntax-string: var(--gruv-blue-light) !important;
-		/* Finish later. */
+	:root,
+	[data-color-mode] {
+		/* red */
+		--label-red-fgColor-rest: color-mix(in srgb, var(--hue-red) 75%, var(--gruv-fg0)) !important; --label-red-fgColor-hover: color-mix(in srgb, var(--hue-red) 65%, var(--gruv-fg0)) !important; --label-red-fgColor-active: color-mix(in srgb, var(--hue-red) 55%, var(--gruv-fg0)) !important; --label-red-bgColor-rest: color-mix(in srgb, var(--hue-red) 12%, var(--gruv-bg0)) !important; --label-red-bgColor-hover: color-mix(in srgb, var(--hue-red) 18%, var(--gruv-bg0)) !important; --label-red-bgColor-active: color-mix(in srgb, var(--hue-red) 24%, var(--gruv-bg0)) !important;
+		--display-red-fgColor: color-mix(in srgb, var(--hue-red) 75%, var(--gruv-fg0)) !important; --display-red-bgColor-muted: color-mix(in srgb, var(--hue-red) 12%, var(--gruv-bg0)) !important; --display-red-borderColor-muted: color-mix(in srgb, var(--hue-red) 28%, var(--gruv-bg0)) !important; --display-red-bgColor-emphasis: var(--hue-red) !important; --display-red-borderColor-emphasis: var(--hue-red) !important;
+		--display-red-scale-0: color-mix(in srgb, var(--hue-red-d) 12%, var(--gruv-bg0_h)) !important; --display-red-scale-1: color-mix(in srgb, var(--hue-red-d) 20%, var(--gruv-bg0_h)) !important; --display-red-scale-2: color-mix(in srgb, var(--hue-red-d) 32%, var(--gruv-bg0_h)) !important; --display-red-scale-3: color-mix(in srgb, var(--hue-red-d) 45%, var(--gruv-bg0_h)) !important; --display-red-scale-4: color-mix(in srgb, var(--hue-red-d) 60%, var(--gruv-bg0_h)) !important; --display-red-scale-5: color-mix(in srgb, var(--hue-red-d) 80%, var(--gruv-bg0_h)) !important; --display-red-scale-6: var(--hue-red) !important; --display-red-scale-7: color-mix(in srgb, var(--hue-red) 80%, var(--gruv-fg0)) !important; --display-red-scale-8: color-mix(in srgb, var(--hue-red) 62%, var(--gruv-fg0)) !important; --display-red-scale-9: color-mix(in srgb, var(--hue-red) 45%, var(--gruv-fg0)) !important;
+		--data-red-color-emphasis: var(--hue-red-d) !important; --data-red-color-muted: color-mix(in srgb, var(--hue-red-d) 25%, var(--gruv-bg0_h)) !important;
+		/* coral */
+		--label-coral-fgColor-rest: color-mix(in srgb, var(--hue-coral) 75%, var(--gruv-fg0)) !important; --label-coral-fgColor-hover: color-mix(in srgb, var(--hue-coral) 65%, var(--gruv-fg0)) !important; --label-coral-fgColor-active: color-mix(in srgb, var(--hue-coral) 55%, var(--gruv-fg0)) !important; --label-coral-bgColor-rest: color-mix(in srgb, var(--hue-coral) 12%, var(--gruv-bg0)) !important; --label-coral-bgColor-hover: color-mix(in srgb, var(--hue-coral) 18%, var(--gruv-bg0)) !important; --label-coral-bgColor-active: color-mix(in srgb, var(--hue-coral) 24%, var(--gruv-bg0)) !important;
+		--display-coral-fgColor: color-mix(in srgb, var(--hue-coral) 75%, var(--gruv-fg0)) !important; --display-coral-bgColor-muted: color-mix(in srgb, var(--hue-coral) 12%, var(--gruv-bg0)) !important; --display-coral-borderColor-muted: color-mix(in srgb, var(--hue-coral) 28%, var(--gruv-bg0)) !important; --display-coral-bgColor-emphasis: var(--hue-coral) !important; --display-coral-borderColor-emphasis: var(--hue-coral) !important;
+		--display-coral-scale-0: color-mix(in srgb, var(--hue-coral-d) 12%, var(--gruv-bg0_h)) !important; --display-coral-scale-1: color-mix(in srgb, var(--hue-coral-d) 20%, var(--gruv-bg0_h)) !important; --display-coral-scale-2: color-mix(in srgb, var(--hue-coral-d) 32%, var(--gruv-bg0_h)) !important; --display-coral-scale-3: color-mix(in srgb, var(--hue-coral-d) 45%, var(--gruv-bg0_h)) !important; --display-coral-scale-4: color-mix(in srgb, var(--hue-coral-d) 60%, var(--gruv-bg0_h)) !important; --display-coral-scale-5: color-mix(in srgb, var(--hue-coral-d) 80%, var(--gruv-bg0_h)) !important; --display-coral-scale-6: var(--hue-coral) !important; --display-coral-scale-7: color-mix(in srgb, var(--hue-coral) 80%, var(--gruv-fg0)) !important; --display-coral-scale-8: color-mix(in srgb, var(--hue-coral) 62%, var(--gruv-fg0)) !important; --display-coral-scale-9: color-mix(in srgb, var(--hue-coral) 45%, var(--gruv-fg0)) !important;
+		--data-coral-color-emphasis: var(--hue-coral-d) !important; --data-coral-color-muted: color-mix(in srgb, var(--hue-coral-d) 25%, var(--gruv-bg0_h)) !important;
+		/* auburn */
+		--label-auburn-fgColor-rest: color-mix(in srgb, var(--hue-auburn) 75%, var(--gruv-fg0)) !important; --label-auburn-fgColor-hover: color-mix(in srgb, var(--hue-auburn) 65%, var(--gruv-fg0)) !important; --label-auburn-fgColor-active: color-mix(in srgb, var(--hue-auburn) 55%, var(--gruv-fg0)) !important; --label-auburn-bgColor-rest: color-mix(in srgb, var(--hue-auburn) 12%, var(--gruv-bg0)) !important; --label-auburn-bgColor-hover: color-mix(in srgb, var(--hue-auburn) 18%, var(--gruv-bg0)) !important; --label-auburn-bgColor-active: color-mix(in srgb, var(--hue-auburn) 24%, var(--gruv-bg0)) !important;
+		--display-auburn-fgColor: color-mix(in srgb, var(--hue-auburn) 75%, var(--gruv-fg0)) !important; --display-auburn-bgColor-muted: color-mix(in srgb, var(--hue-auburn) 12%, var(--gruv-bg0)) !important; --display-auburn-borderColor-muted: color-mix(in srgb, var(--hue-auburn) 28%, var(--gruv-bg0)) !important; --display-auburn-bgColor-emphasis: var(--hue-auburn) !important; --display-auburn-borderColor-emphasis: var(--hue-auburn) !important;
+		--display-auburn-scale-0: color-mix(in srgb, var(--hue-auburn-d) 12%, var(--gruv-bg0_h)) !important; --display-auburn-scale-1: color-mix(in srgb, var(--hue-auburn-d) 20%, var(--gruv-bg0_h)) !important; --display-auburn-scale-2: color-mix(in srgb, var(--hue-auburn-d) 32%, var(--gruv-bg0_h)) !important; --display-auburn-scale-3: color-mix(in srgb, var(--hue-auburn-d) 45%, var(--gruv-bg0_h)) !important; --display-auburn-scale-4: color-mix(in srgb, var(--hue-auburn-d) 60%, var(--gruv-bg0_h)) !important; --display-auburn-scale-5: color-mix(in srgb, var(--hue-auburn-d) 80%, var(--gruv-bg0_h)) !important; --display-auburn-scale-6: var(--hue-auburn) !important; --display-auburn-scale-7: color-mix(in srgb, var(--hue-auburn) 80%, var(--gruv-fg0)) !important; --display-auburn-scale-8: color-mix(in srgb, var(--hue-auburn) 62%, var(--gruv-fg0)) !important; --display-auburn-scale-9: color-mix(in srgb, var(--hue-auburn) 45%, var(--gruv-fg0)) !important;
+		--data-auburn-color-emphasis: var(--hue-auburn-d) !important; --data-auburn-color-muted: color-mix(in srgb, var(--hue-auburn-d) 25%, var(--gruv-bg0_h)) !important;
+		/* brown */
+		--label-brown-fgColor-rest: color-mix(in srgb, var(--hue-brown) 75%, var(--gruv-fg0)) !important; --label-brown-fgColor-hover: color-mix(in srgb, var(--hue-brown) 65%, var(--gruv-fg0)) !important; --label-brown-fgColor-active: color-mix(in srgb, var(--hue-brown) 55%, var(--gruv-fg0)) !important; --label-brown-bgColor-rest: color-mix(in srgb, var(--hue-brown) 12%, var(--gruv-bg0)) !important; --label-brown-bgColor-hover: color-mix(in srgb, var(--hue-brown) 18%, var(--gruv-bg0)) !important; --label-brown-bgColor-active: color-mix(in srgb, var(--hue-brown) 24%, var(--gruv-bg0)) !important;
+		--display-brown-fgColor: color-mix(in srgb, var(--hue-brown) 75%, var(--gruv-fg0)) !important; --display-brown-bgColor-muted: color-mix(in srgb, var(--hue-brown) 12%, var(--gruv-bg0)) !important; --display-brown-borderColor-muted: color-mix(in srgb, var(--hue-brown) 28%, var(--gruv-bg0)) !important; --display-brown-bgColor-emphasis: var(--hue-brown) !important; --display-brown-borderColor-emphasis: var(--hue-brown) !important;
+		--display-brown-scale-0: color-mix(in srgb, var(--hue-brown-d) 12%, var(--gruv-bg0_h)) !important; --display-brown-scale-1: color-mix(in srgb, var(--hue-brown-d) 20%, var(--gruv-bg0_h)) !important; --display-brown-scale-2: color-mix(in srgb, var(--hue-brown-d) 32%, var(--gruv-bg0_h)) !important; --display-brown-scale-3: color-mix(in srgb, var(--hue-brown-d) 45%, var(--gruv-bg0_h)) !important; --display-brown-scale-4: color-mix(in srgb, var(--hue-brown-d) 60%, var(--gruv-bg0_h)) !important; --display-brown-scale-5: color-mix(in srgb, var(--hue-brown-d) 80%, var(--gruv-bg0_h)) !important; --display-brown-scale-6: var(--hue-brown) !important; --display-brown-scale-7: color-mix(in srgb, var(--hue-brown) 80%, var(--gruv-fg0)) !important; --display-brown-scale-8: color-mix(in srgb, var(--hue-brown) 62%, var(--gruv-fg0)) !important; --display-brown-scale-9: color-mix(in srgb, var(--hue-brown) 45%, var(--gruv-fg0)) !important;
+		--data-brown-color-emphasis: var(--hue-brown-d) !important; --data-brown-color-muted: color-mix(in srgb, var(--hue-brown-d) 25%, var(--gruv-bg0_h)) !important;
+		/* orange */
+		--label-orange-fgColor-rest: color-mix(in srgb, var(--hue-orange) 75%, var(--gruv-fg0)) !important; --label-orange-fgColor-hover: color-mix(in srgb, var(--hue-orange) 65%, var(--gruv-fg0)) !important; --label-orange-fgColor-active: color-mix(in srgb, var(--hue-orange) 55%, var(--gruv-fg0)) !important; --label-orange-bgColor-rest: color-mix(in srgb, var(--hue-orange) 12%, var(--gruv-bg0)) !important; --label-orange-bgColor-hover: color-mix(in srgb, var(--hue-orange) 18%, var(--gruv-bg0)) !important; --label-orange-bgColor-active: color-mix(in srgb, var(--hue-orange) 24%, var(--gruv-bg0)) !important;
+		--display-orange-fgColor: color-mix(in srgb, var(--hue-orange) 75%, var(--gruv-fg0)) !important; --display-orange-bgColor-muted: color-mix(in srgb, var(--hue-orange) 12%, var(--gruv-bg0)) !important; --display-orange-borderColor-muted: color-mix(in srgb, var(--hue-orange) 28%, var(--gruv-bg0)) !important; --display-orange-bgColor-emphasis: var(--hue-orange) !important; --display-orange-borderColor-emphasis: var(--hue-orange) !important;
+		--display-orange-scale-0: color-mix(in srgb, var(--hue-orange-d) 12%, var(--gruv-bg0_h)) !important; --display-orange-scale-1: color-mix(in srgb, var(--hue-orange-d) 20%, var(--gruv-bg0_h)) !important; --display-orange-scale-2: color-mix(in srgb, var(--hue-orange-d) 32%, var(--gruv-bg0_h)) !important; --display-orange-scale-3: color-mix(in srgb, var(--hue-orange-d) 45%, var(--gruv-bg0_h)) !important; --display-orange-scale-4: color-mix(in srgb, var(--hue-orange-d) 60%, var(--gruv-bg0_h)) !important; --display-orange-scale-5: color-mix(in srgb, var(--hue-orange-d) 80%, var(--gruv-bg0_h)) !important; --display-orange-scale-6: var(--hue-orange) !important; --display-orange-scale-7: color-mix(in srgb, var(--hue-orange) 80%, var(--gruv-fg0)) !important; --display-orange-scale-8: color-mix(in srgb, var(--hue-orange) 62%, var(--gruv-fg0)) !important; --display-orange-scale-9: color-mix(in srgb, var(--hue-orange) 45%, var(--gruv-fg0)) !important;
+		--data-orange-color-emphasis: var(--hue-orange-d) !important; --data-orange-color-muted: color-mix(in srgb, var(--hue-orange-d) 25%, var(--gruv-bg0_h)) !important;
+		/* yellow */
+		--label-yellow-fgColor-rest: color-mix(in srgb, var(--hue-yellow) 75%, var(--gruv-fg0)) !important; --label-yellow-fgColor-hover: color-mix(in srgb, var(--hue-yellow) 65%, var(--gruv-fg0)) !important; --label-yellow-fgColor-active: color-mix(in srgb, var(--hue-yellow) 55%, var(--gruv-fg0)) !important; --label-yellow-bgColor-rest: color-mix(in srgb, var(--hue-yellow) 12%, var(--gruv-bg0)) !important; --label-yellow-bgColor-hover: color-mix(in srgb, var(--hue-yellow) 18%, var(--gruv-bg0)) !important; --label-yellow-bgColor-active: color-mix(in srgb, var(--hue-yellow) 24%, var(--gruv-bg0)) !important;
+		--display-yellow-fgColor: color-mix(in srgb, var(--hue-yellow) 75%, var(--gruv-fg0)) !important; --display-yellow-bgColor-muted: color-mix(in srgb, var(--hue-yellow) 12%, var(--gruv-bg0)) !important; --display-yellow-borderColor-muted: color-mix(in srgb, var(--hue-yellow) 28%, var(--gruv-bg0)) !important; --display-yellow-bgColor-emphasis: var(--hue-yellow) !important; --display-yellow-borderColor-emphasis: var(--hue-yellow) !important;
+		--display-yellow-scale-0: color-mix(in srgb, var(--hue-yellow-d) 12%, var(--gruv-bg0_h)) !important; --display-yellow-scale-1: color-mix(in srgb, var(--hue-yellow-d) 20%, var(--gruv-bg0_h)) !important; --display-yellow-scale-2: color-mix(in srgb, var(--hue-yellow-d) 32%, var(--gruv-bg0_h)) !important; --display-yellow-scale-3: color-mix(in srgb, var(--hue-yellow-d) 45%, var(--gruv-bg0_h)) !important; --display-yellow-scale-4: color-mix(in srgb, var(--hue-yellow-d) 60%, var(--gruv-bg0_h)) !important; --display-yellow-scale-5: color-mix(in srgb, var(--hue-yellow-d) 80%, var(--gruv-bg0_h)) !important; --display-yellow-scale-6: var(--hue-yellow) !important; --display-yellow-scale-7: color-mix(in srgb, var(--hue-yellow) 80%, var(--gruv-fg0)) !important; --display-yellow-scale-8: color-mix(in srgb, var(--hue-yellow) 62%, var(--gruv-fg0)) !important; --display-yellow-scale-9: color-mix(in srgb, var(--hue-yellow) 45%, var(--gruv-fg0)) !important;
+		--data-yellow-color-emphasis: var(--hue-yellow-d) !important; --data-yellow-color-muted: color-mix(in srgb, var(--hue-yellow-d) 25%, var(--gruv-bg0_h)) !important;
+		/* lemon */
+		--label-lemon-fgColor-rest: color-mix(in srgb, var(--hue-lemon) 75%, var(--gruv-fg0)) !important; --label-lemon-fgColor-hover: color-mix(in srgb, var(--hue-lemon) 65%, var(--gruv-fg0)) !important; --label-lemon-fgColor-active: color-mix(in srgb, var(--hue-lemon) 55%, var(--gruv-fg0)) !important; --label-lemon-bgColor-rest: color-mix(in srgb, var(--hue-lemon) 12%, var(--gruv-bg0)) !important; --label-lemon-bgColor-hover: color-mix(in srgb, var(--hue-lemon) 18%, var(--gruv-bg0)) !important; --label-lemon-bgColor-active: color-mix(in srgb, var(--hue-lemon) 24%, var(--gruv-bg0)) !important;
+		--display-lemon-fgColor: color-mix(in srgb, var(--hue-lemon) 75%, var(--gruv-fg0)) !important; --display-lemon-bgColor-muted: color-mix(in srgb, var(--hue-lemon) 12%, var(--gruv-bg0)) !important; --display-lemon-borderColor-muted: color-mix(in srgb, var(--hue-lemon) 28%, var(--gruv-bg0)) !important; --display-lemon-bgColor-emphasis: var(--hue-lemon) !important; --display-lemon-borderColor-emphasis: var(--hue-lemon) !important;
+		--display-lemon-scale-0: color-mix(in srgb, var(--hue-lemon-d) 12%, var(--gruv-bg0_h)) !important; --display-lemon-scale-1: color-mix(in srgb, var(--hue-lemon-d) 20%, var(--gruv-bg0_h)) !important; --display-lemon-scale-2: color-mix(in srgb, var(--hue-lemon-d) 32%, var(--gruv-bg0_h)) !important; --display-lemon-scale-3: color-mix(in srgb, var(--hue-lemon-d) 45%, var(--gruv-bg0_h)) !important; --display-lemon-scale-4: color-mix(in srgb, var(--hue-lemon-d) 60%, var(--gruv-bg0_h)) !important; --display-lemon-scale-5: color-mix(in srgb, var(--hue-lemon-d) 80%, var(--gruv-bg0_h)) !important; --display-lemon-scale-6: var(--hue-lemon) !important; --display-lemon-scale-7: color-mix(in srgb, var(--hue-lemon) 80%, var(--gruv-fg0)) !important; --display-lemon-scale-8: color-mix(in srgb, var(--hue-lemon) 62%, var(--gruv-fg0)) !important; --display-lemon-scale-9: color-mix(in srgb, var(--hue-lemon) 45%, var(--gruv-fg0)) !important;
+		--data-lemon-color-emphasis: var(--hue-lemon-d) !important; --data-lemon-color-muted: color-mix(in srgb, var(--hue-lemon-d) 25%, var(--gruv-bg0_h)) !important;
+		/* olive */
+		--label-olive-fgColor-rest: color-mix(in srgb, var(--hue-olive) 75%, var(--gruv-fg0)) !important; --label-olive-fgColor-hover: color-mix(in srgb, var(--hue-olive) 65%, var(--gruv-fg0)) !important; --label-olive-fgColor-active: color-mix(in srgb, var(--hue-olive) 55%, var(--gruv-fg0)) !important; --label-olive-bgColor-rest: color-mix(in srgb, var(--hue-olive) 12%, var(--gruv-bg0)) !important; --label-olive-bgColor-hover: color-mix(in srgb, var(--hue-olive) 18%, var(--gruv-bg0)) !important; --label-olive-bgColor-active: color-mix(in srgb, var(--hue-olive) 24%, var(--gruv-bg0)) !important;
+		--display-olive-fgColor: color-mix(in srgb, var(--hue-olive) 75%, var(--gruv-fg0)) !important; --display-olive-bgColor-muted: color-mix(in srgb, var(--hue-olive) 12%, var(--gruv-bg0)) !important; --display-olive-borderColor-muted: color-mix(in srgb, var(--hue-olive) 28%, var(--gruv-bg0)) !important; --display-olive-bgColor-emphasis: var(--hue-olive) !important; --display-olive-borderColor-emphasis: var(--hue-olive) !important;
+		--display-olive-scale-0: color-mix(in srgb, var(--hue-olive-d) 12%, var(--gruv-bg0_h)) !important; --display-olive-scale-1: color-mix(in srgb, var(--hue-olive-d) 20%, var(--gruv-bg0_h)) !important; --display-olive-scale-2: color-mix(in srgb, var(--hue-olive-d) 32%, var(--gruv-bg0_h)) !important; --display-olive-scale-3: color-mix(in srgb, var(--hue-olive-d) 45%, var(--gruv-bg0_h)) !important; --display-olive-scale-4: color-mix(in srgb, var(--hue-olive-d) 60%, var(--gruv-bg0_h)) !important; --display-olive-scale-5: color-mix(in srgb, var(--hue-olive-d) 80%, var(--gruv-bg0_h)) !important; --display-olive-scale-6: var(--hue-olive) !important; --display-olive-scale-7: color-mix(in srgb, var(--hue-olive) 80%, var(--gruv-fg0)) !important; --display-olive-scale-8: color-mix(in srgb, var(--hue-olive) 62%, var(--gruv-fg0)) !important; --display-olive-scale-9: color-mix(in srgb, var(--hue-olive) 45%, var(--gruv-fg0)) !important;
+		--data-olive-color-emphasis: var(--hue-olive-d) !important; --data-olive-color-muted: color-mix(in srgb, var(--hue-olive-d) 25%, var(--gruv-bg0_h)) !important;
+		/* lime */
+		--label-lime-fgColor-rest: color-mix(in srgb, var(--hue-lime) 75%, var(--gruv-fg0)) !important; --label-lime-fgColor-hover: color-mix(in srgb, var(--hue-lime) 65%, var(--gruv-fg0)) !important; --label-lime-fgColor-active: color-mix(in srgb, var(--hue-lime) 55%, var(--gruv-fg0)) !important; --label-lime-bgColor-rest: color-mix(in srgb, var(--hue-lime) 12%, var(--gruv-bg0)) !important; --label-lime-bgColor-hover: color-mix(in srgb, var(--hue-lime) 18%, var(--gruv-bg0)) !important; --label-lime-bgColor-active: color-mix(in srgb, var(--hue-lime) 24%, var(--gruv-bg0)) !important;
+		--display-lime-fgColor: color-mix(in srgb, var(--hue-lime) 75%, var(--gruv-fg0)) !important; --display-lime-bgColor-muted: color-mix(in srgb, var(--hue-lime) 12%, var(--gruv-bg0)) !important; --display-lime-borderColor-muted: color-mix(in srgb, var(--hue-lime) 28%, var(--gruv-bg0)) !important; --display-lime-bgColor-emphasis: var(--hue-lime) !important; --display-lime-borderColor-emphasis: var(--hue-lime) !important;
+		--display-lime-scale-0: color-mix(in srgb, var(--hue-lime-d) 12%, var(--gruv-bg0_h)) !important; --display-lime-scale-1: color-mix(in srgb, var(--hue-lime-d) 20%, var(--gruv-bg0_h)) !important; --display-lime-scale-2: color-mix(in srgb, var(--hue-lime-d) 32%, var(--gruv-bg0_h)) !important; --display-lime-scale-3: color-mix(in srgb, var(--hue-lime-d) 45%, var(--gruv-bg0_h)) !important; --display-lime-scale-4: color-mix(in srgb, var(--hue-lime-d) 60%, var(--gruv-bg0_h)) !important; --display-lime-scale-5: color-mix(in srgb, var(--hue-lime-d) 80%, var(--gruv-bg0_h)) !important; --display-lime-scale-6: var(--hue-lime) !important; --display-lime-scale-7: color-mix(in srgb, var(--hue-lime) 80%, var(--gruv-fg0)) !important; --display-lime-scale-8: color-mix(in srgb, var(--hue-lime) 62%, var(--gruv-fg0)) !important; --display-lime-scale-9: color-mix(in srgb, var(--hue-lime) 45%, var(--gruv-fg0)) !important;
+		--data-lime-color-emphasis: var(--hue-lime-d) !important; --data-lime-color-muted: color-mix(in srgb, var(--hue-lime-d) 25%, var(--gruv-bg0_h)) !important;
+		/* green */
+		--label-green-fgColor-rest: color-mix(in srgb, var(--hue-green) 75%, var(--gruv-fg0)) !important; --label-green-fgColor-hover: color-mix(in srgb, var(--hue-green) 65%, var(--gruv-fg0)) !important; --label-green-fgColor-active: color-mix(in srgb, var(--hue-green) 55%, var(--gruv-fg0)) !important; --label-green-bgColor-rest: color-mix(in srgb, var(--hue-green) 12%, var(--gruv-bg0)) !important; --label-green-bgColor-hover: color-mix(in srgb, var(--hue-green) 18%, var(--gruv-bg0)) !important; --label-green-bgColor-active: color-mix(in srgb, var(--hue-green) 24%, var(--gruv-bg0)) !important;
+		--display-green-fgColor: color-mix(in srgb, var(--hue-green) 75%, var(--gruv-fg0)) !important; --display-green-bgColor-muted: color-mix(in srgb, var(--hue-green) 12%, var(--gruv-bg0)) !important; --display-green-borderColor-muted: color-mix(in srgb, var(--hue-green) 28%, var(--gruv-bg0)) !important; --display-green-bgColor-emphasis: var(--hue-green) !important; --display-green-borderColor-emphasis: var(--hue-green) !important;
+		--display-green-scale-0: color-mix(in srgb, var(--hue-green-d) 12%, var(--gruv-bg0_h)) !important; --display-green-scale-1: color-mix(in srgb, var(--hue-green-d) 20%, var(--gruv-bg0_h)) !important; --display-green-scale-2: color-mix(in srgb, var(--hue-green-d) 32%, var(--gruv-bg0_h)) !important; --display-green-scale-3: color-mix(in srgb, var(--hue-green-d) 45%, var(--gruv-bg0_h)) !important; --display-green-scale-4: color-mix(in srgb, var(--hue-green-d) 60%, var(--gruv-bg0_h)) !important; --display-green-scale-5: color-mix(in srgb, var(--hue-green-d) 80%, var(--gruv-bg0_h)) !important; --display-green-scale-6: var(--hue-green) !important; --display-green-scale-7: color-mix(in srgb, var(--hue-green) 80%, var(--gruv-fg0)) !important; --display-green-scale-8: color-mix(in srgb, var(--hue-green) 62%, var(--gruv-fg0)) !important; --display-green-scale-9: color-mix(in srgb, var(--hue-green) 45%, var(--gruv-fg0)) !important;
+		--data-green-color-emphasis: var(--hue-green-d) !important; --data-green-color-muted: color-mix(in srgb, var(--hue-green-d) 25%, var(--gruv-bg0_h)) !important;
+		/* pine */
+		--label-pine-fgColor-rest: color-mix(in srgb, var(--hue-pine) 75%, var(--gruv-fg0)) !important; --label-pine-fgColor-hover: color-mix(in srgb, var(--hue-pine) 65%, var(--gruv-fg0)) !important; --label-pine-fgColor-active: color-mix(in srgb, var(--hue-pine) 55%, var(--gruv-fg0)) !important; --label-pine-bgColor-rest: color-mix(in srgb, var(--hue-pine) 12%, var(--gruv-bg0)) !important; --label-pine-bgColor-hover: color-mix(in srgb, var(--hue-pine) 18%, var(--gruv-bg0)) !important; --label-pine-bgColor-active: color-mix(in srgb, var(--hue-pine) 24%, var(--gruv-bg0)) !important;
+		--display-pine-fgColor: color-mix(in srgb, var(--hue-pine) 75%, var(--gruv-fg0)) !important; --display-pine-bgColor-muted: color-mix(in srgb, var(--hue-pine) 12%, var(--gruv-bg0)) !important; --display-pine-borderColor-muted: color-mix(in srgb, var(--hue-pine) 28%, var(--gruv-bg0)) !important; --display-pine-bgColor-emphasis: var(--hue-pine) !important; --display-pine-borderColor-emphasis: var(--hue-pine) !important;
+		--display-pine-scale-0: color-mix(in srgb, var(--hue-pine-d) 12%, var(--gruv-bg0_h)) !important; --display-pine-scale-1: color-mix(in srgb, var(--hue-pine-d) 20%, var(--gruv-bg0_h)) !important; --display-pine-scale-2: color-mix(in srgb, var(--hue-pine-d) 32%, var(--gruv-bg0_h)) !important; --display-pine-scale-3: color-mix(in srgb, var(--hue-pine-d) 45%, var(--gruv-bg0_h)) !important; --display-pine-scale-4: color-mix(in srgb, var(--hue-pine-d) 60%, var(--gruv-bg0_h)) !important; --display-pine-scale-5: color-mix(in srgb, var(--hue-pine-d) 80%, var(--gruv-bg0_h)) !important; --display-pine-scale-6: var(--hue-pine) !important; --display-pine-scale-7: color-mix(in srgb, var(--hue-pine) 80%, var(--gruv-fg0)) !important; --display-pine-scale-8: color-mix(in srgb, var(--hue-pine) 62%, var(--gruv-fg0)) !important; --display-pine-scale-9: color-mix(in srgb, var(--hue-pine) 45%, var(--gruv-fg0)) !important;
+		--data-pine-color-emphasis: var(--hue-pine-d) !important; --data-pine-color-muted: color-mix(in srgb, var(--hue-pine-d) 25%, var(--gruv-bg0_h)) !important;
+		/* teal */
+		--label-teal-fgColor-rest: color-mix(in srgb, var(--hue-teal) 75%, var(--gruv-fg0)) !important; --label-teal-fgColor-hover: color-mix(in srgb, var(--hue-teal) 65%, var(--gruv-fg0)) !important; --label-teal-fgColor-active: color-mix(in srgb, var(--hue-teal) 55%, var(--gruv-fg0)) !important; --label-teal-bgColor-rest: color-mix(in srgb, var(--hue-teal) 12%, var(--gruv-bg0)) !important; --label-teal-bgColor-hover: color-mix(in srgb, var(--hue-teal) 18%, var(--gruv-bg0)) !important; --label-teal-bgColor-active: color-mix(in srgb, var(--hue-teal) 24%, var(--gruv-bg0)) !important;
+		--display-teal-fgColor: color-mix(in srgb, var(--hue-teal) 75%, var(--gruv-fg0)) !important; --display-teal-bgColor-muted: color-mix(in srgb, var(--hue-teal) 12%, var(--gruv-bg0)) !important; --display-teal-borderColor-muted: color-mix(in srgb, var(--hue-teal) 28%, var(--gruv-bg0)) !important; --display-teal-bgColor-emphasis: var(--hue-teal) !important; --display-teal-borderColor-emphasis: var(--hue-teal) !important;
+		--display-teal-scale-0: color-mix(in srgb, var(--hue-teal-d) 12%, var(--gruv-bg0_h)) !important; --display-teal-scale-1: color-mix(in srgb, var(--hue-teal-d) 20%, var(--gruv-bg0_h)) !important; --display-teal-scale-2: color-mix(in srgb, var(--hue-teal-d) 32%, var(--gruv-bg0_h)) !important; --display-teal-scale-3: color-mix(in srgb, var(--hue-teal-d) 45%, var(--gruv-bg0_h)) !important; --display-teal-scale-4: color-mix(in srgb, var(--hue-teal-d) 60%, var(--gruv-bg0_h)) !important; --display-teal-scale-5: color-mix(in srgb, var(--hue-teal-d) 80%, var(--gruv-bg0_h)) !important; --display-teal-scale-6: var(--hue-teal) !important; --display-teal-scale-7: color-mix(in srgb, var(--hue-teal) 80%, var(--gruv-fg0)) !important; --display-teal-scale-8: color-mix(in srgb, var(--hue-teal) 62%, var(--gruv-fg0)) !important; --display-teal-scale-9: color-mix(in srgb, var(--hue-teal) 45%, var(--gruv-fg0)) !important;
+		--data-teal-color-emphasis: var(--hue-teal-d) !important; --data-teal-color-muted: color-mix(in srgb, var(--hue-teal-d) 25%, var(--gruv-bg0_h)) !important;
+		/* cyan */
+		--label-cyan-fgColor-rest: color-mix(in srgb, var(--hue-cyan) 75%, var(--gruv-fg0)) !important; --label-cyan-fgColor-hover: color-mix(in srgb, var(--hue-cyan) 65%, var(--gruv-fg0)) !important; --label-cyan-fgColor-active: color-mix(in srgb, var(--hue-cyan) 55%, var(--gruv-fg0)) !important; --label-cyan-bgColor-rest: color-mix(in srgb, var(--hue-cyan) 12%, var(--gruv-bg0)) !important; --label-cyan-bgColor-hover: color-mix(in srgb, var(--hue-cyan) 18%, var(--gruv-bg0)) !important; --label-cyan-bgColor-active: color-mix(in srgb, var(--hue-cyan) 24%, var(--gruv-bg0)) !important;
+		--display-cyan-fgColor: color-mix(in srgb, var(--hue-cyan) 75%, var(--gruv-fg0)) !important; --display-cyan-bgColor-muted: color-mix(in srgb, var(--hue-cyan) 12%, var(--gruv-bg0)) !important; --display-cyan-borderColor-muted: color-mix(in srgb, var(--hue-cyan) 28%, var(--gruv-bg0)) !important; --display-cyan-bgColor-emphasis: var(--hue-cyan) !important; --display-cyan-borderColor-emphasis: var(--hue-cyan) !important;
+		--display-cyan-scale-0: color-mix(in srgb, var(--hue-cyan-d) 12%, var(--gruv-bg0_h)) !important; --display-cyan-scale-1: color-mix(in srgb, var(--hue-cyan-d) 20%, var(--gruv-bg0_h)) !important; --display-cyan-scale-2: color-mix(in srgb, var(--hue-cyan-d) 32%, var(--gruv-bg0_h)) !important; --display-cyan-scale-3: color-mix(in srgb, var(--hue-cyan-d) 45%, var(--gruv-bg0_h)) !important; --display-cyan-scale-4: color-mix(in srgb, var(--hue-cyan-d) 60%, var(--gruv-bg0_h)) !important; --display-cyan-scale-5: color-mix(in srgb, var(--hue-cyan-d) 80%, var(--gruv-bg0_h)) !important; --display-cyan-scale-6: var(--hue-cyan) !important; --display-cyan-scale-7: color-mix(in srgb, var(--hue-cyan) 80%, var(--gruv-fg0)) !important; --display-cyan-scale-8: color-mix(in srgb, var(--hue-cyan) 62%, var(--gruv-fg0)) !important; --display-cyan-scale-9: color-mix(in srgb, var(--hue-cyan) 45%, var(--gruv-fg0)) !important;
+		/* blue */
+		--label-blue-fgColor-rest: color-mix(in srgb, var(--hue-blue) 75%, var(--gruv-fg0)) !important; --label-blue-fgColor-hover: color-mix(in srgb, var(--hue-blue) 65%, var(--gruv-fg0)) !important; --label-blue-fgColor-active: color-mix(in srgb, var(--hue-blue) 55%, var(--gruv-fg0)) !important; --label-blue-bgColor-rest: color-mix(in srgb, var(--hue-blue) 12%, var(--gruv-bg0)) !important; --label-blue-bgColor-hover: color-mix(in srgb, var(--hue-blue) 18%, var(--gruv-bg0)) !important; --label-blue-bgColor-active: color-mix(in srgb, var(--hue-blue) 24%, var(--gruv-bg0)) !important;
+		--display-blue-fgColor: color-mix(in srgb, var(--hue-blue) 75%, var(--gruv-fg0)) !important; --display-blue-bgColor-muted: color-mix(in srgb, var(--hue-blue) 12%, var(--gruv-bg0)) !important; --display-blue-borderColor-muted: color-mix(in srgb, var(--hue-blue) 28%, var(--gruv-bg0)) !important; --display-blue-bgColor-emphasis: var(--hue-blue) !important; --display-blue-borderColor-emphasis: var(--hue-blue) !important;
+		--display-blue-scale-0: color-mix(in srgb, var(--hue-blue-d) 12%, var(--gruv-bg0_h)) !important; --display-blue-scale-1: color-mix(in srgb, var(--hue-blue-d) 20%, var(--gruv-bg0_h)) !important; --display-blue-scale-2: color-mix(in srgb, var(--hue-blue-d) 32%, var(--gruv-bg0_h)) !important; --display-blue-scale-3: color-mix(in srgb, var(--hue-blue-d) 45%, var(--gruv-bg0_h)) !important; --display-blue-scale-4: color-mix(in srgb, var(--hue-blue-d) 60%, var(--gruv-bg0_h)) !important; --display-blue-scale-5: color-mix(in srgb, var(--hue-blue-d) 80%, var(--gruv-bg0_h)) !important; --display-blue-scale-6: var(--hue-blue) !important; --display-blue-scale-7: color-mix(in srgb, var(--hue-blue) 80%, var(--gruv-fg0)) !important; --display-blue-scale-8: color-mix(in srgb, var(--hue-blue) 62%, var(--gruv-fg0)) !important; --display-blue-scale-9: color-mix(in srgb, var(--hue-blue) 45%, var(--gruv-fg0)) !important;
+		--data-blue-color-emphasis: var(--hue-blue-d) !important; --data-blue-color-muted: color-mix(in srgb, var(--hue-blue-d) 25%, var(--gruv-bg0_h)) !important;
+		/* indigo */
+		--label-indigo-fgColor-rest: color-mix(in srgb, var(--hue-indigo) 75%, var(--gruv-fg0)) !important; --label-indigo-fgColor-hover: color-mix(in srgb, var(--hue-indigo) 65%, var(--gruv-fg0)) !important; --label-indigo-fgColor-active: color-mix(in srgb, var(--hue-indigo) 55%, var(--gruv-fg0)) !important; --label-indigo-bgColor-rest: color-mix(in srgb, var(--hue-indigo) 12%, var(--gruv-bg0)) !important; --label-indigo-bgColor-hover: color-mix(in srgb, var(--hue-indigo) 18%, var(--gruv-bg0)) !important; --label-indigo-bgColor-active: color-mix(in srgb, var(--hue-indigo) 24%, var(--gruv-bg0)) !important;
+		--display-indigo-fgColor: color-mix(in srgb, var(--hue-indigo) 75%, var(--gruv-fg0)) !important; --display-indigo-bgColor-muted: color-mix(in srgb, var(--hue-indigo) 12%, var(--gruv-bg0)) !important; --display-indigo-borderColor-muted: color-mix(in srgb, var(--hue-indigo) 28%, var(--gruv-bg0)) !important; --display-indigo-bgColor-emphasis: var(--hue-indigo) !important; --display-indigo-borderColor-emphasis: var(--hue-indigo) !important;
+		--display-indigo-scale-0: color-mix(in srgb, var(--hue-indigo-d) 12%, var(--gruv-bg0_h)) !important; --display-indigo-scale-1: color-mix(in srgb, var(--hue-indigo-d) 20%, var(--gruv-bg0_h)) !important; --display-indigo-scale-2: color-mix(in srgb, var(--hue-indigo-d) 32%, var(--gruv-bg0_h)) !important; --display-indigo-scale-3: color-mix(in srgb, var(--hue-indigo-d) 45%, var(--gruv-bg0_h)) !important; --display-indigo-scale-4: color-mix(in srgb, var(--hue-indigo-d) 60%, var(--gruv-bg0_h)) !important; --display-indigo-scale-5: color-mix(in srgb, var(--hue-indigo-d) 80%, var(--gruv-bg0_h)) !important; --display-indigo-scale-6: var(--hue-indigo) !important; --display-indigo-scale-7: color-mix(in srgb, var(--hue-indigo) 80%, var(--gruv-fg0)) !important; --display-indigo-scale-8: color-mix(in srgb, var(--hue-indigo) 62%, var(--gruv-fg0)) !important; --display-indigo-scale-9: color-mix(in srgb, var(--hue-indigo) 45%, var(--gruv-fg0)) !important;
+		/* purple */
+		--label-purple-fgColor-rest: color-mix(in srgb, var(--hue-purple) 75%, var(--gruv-fg0)) !important; --label-purple-fgColor-hover: color-mix(in srgb, var(--hue-purple) 65%, var(--gruv-fg0)) !important; --label-purple-fgColor-active: color-mix(in srgb, var(--hue-purple) 55%, var(--gruv-fg0)) !important; --label-purple-bgColor-rest: color-mix(in srgb, var(--hue-purple) 12%, var(--gruv-bg0)) !important; --label-purple-bgColor-hover: color-mix(in srgb, var(--hue-purple) 18%, var(--gruv-bg0)) !important; --label-purple-bgColor-active: color-mix(in srgb, var(--hue-purple) 24%, var(--gruv-bg0)) !important;
+		--display-purple-fgColor: color-mix(in srgb, var(--hue-purple) 75%, var(--gruv-fg0)) !important; --display-purple-bgColor-muted: color-mix(in srgb, var(--hue-purple) 12%, var(--gruv-bg0)) !important; --display-purple-borderColor-muted: color-mix(in srgb, var(--hue-purple) 28%, var(--gruv-bg0)) !important; --display-purple-bgColor-emphasis: var(--hue-purple) !important; --display-purple-borderColor-emphasis: var(--hue-purple) !important;
+		--display-purple-scale-0: color-mix(in srgb, var(--hue-purple-d) 12%, var(--gruv-bg0_h)) !important; --display-purple-scale-1: color-mix(in srgb, var(--hue-purple-d) 20%, var(--gruv-bg0_h)) !important; --display-purple-scale-2: color-mix(in srgb, var(--hue-purple-d) 32%, var(--gruv-bg0_h)) !important; --display-purple-scale-3: color-mix(in srgb, var(--hue-purple-d) 45%, var(--gruv-bg0_h)) !important; --display-purple-scale-4: color-mix(in srgb, var(--hue-purple-d) 60%, var(--gruv-bg0_h)) !important; --display-purple-scale-5: color-mix(in srgb, var(--hue-purple-d) 80%, var(--gruv-bg0_h)) !important; --display-purple-scale-6: var(--hue-purple) !important; --display-purple-scale-7: color-mix(in srgb, var(--hue-purple) 80%, var(--gruv-fg0)) !important; --display-purple-scale-8: color-mix(in srgb, var(--hue-purple) 62%, var(--gruv-fg0)) !important; --display-purple-scale-9: color-mix(in srgb, var(--hue-purple) 45%, var(--gruv-fg0)) !important;
+		--data-purple-color-emphasis: var(--hue-purple-d) !important; --data-purple-color-muted: color-mix(in srgb, var(--hue-purple-d) 25%, var(--gruv-bg0_h)) !important;
+		/* plum */
+		--label-plum-fgColor-rest: color-mix(in srgb, var(--hue-plum) 75%, var(--gruv-fg0)) !important; --label-plum-fgColor-hover: color-mix(in srgb, var(--hue-plum) 65%, var(--gruv-fg0)) !important; --label-plum-fgColor-active: color-mix(in srgb, var(--hue-plum) 55%, var(--gruv-fg0)) !important; --label-plum-bgColor-rest: color-mix(in srgb, var(--hue-plum) 12%, var(--gruv-bg0)) !important; --label-plum-bgColor-hover: color-mix(in srgb, var(--hue-plum) 18%, var(--gruv-bg0)) !important; --label-plum-bgColor-active: color-mix(in srgb, var(--hue-plum) 24%, var(--gruv-bg0)) !important;
+		--display-plum-fgColor: color-mix(in srgb, var(--hue-plum) 75%, var(--gruv-fg0)) !important; --display-plum-bgColor-muted: color-mix(in srgb, var(--hue-plum) 12%, var(--gruv-bg0)) !important; --display-plum-borderColor-muted: color-mix(in srgb, var(--hue-plum) 28%, var(--gruv-bg0)) !important; --display-plum-bgColor-emphasis: var(--hue-plum) !important; --display-plum-borderColor-emphasis: var(--hue-plum) !important;
+		--display-plum-scale-0: color-mix(in srgb, var(--hue-plum-d) 12%, var(--gruv-bg0_h)) !important; --display-plum-scale-1: color-mix(in srgb, var(--hue-plum-d) 20%, var(--gruv-bg0_h)) !important; --display-plum-scale-2: color-mix(in srgb, var(--hue-plum-d) 32%, var(--gruv-bg0_h)) !important; --display-plum-scale-3: color-mix(in srgb, var(--hue-plum-d) 45%, var(--gruv-bg0_h)) !important; --display-plum-scale-4: color-mix(in srgb, var(--hue-plum-d) 60%, var(--gruv-bg0_h)) !important; --display-plum-scale-5: color-mix(in srgb, var(--hue-plum-d) 80%, var(--gruv-bg0_h)) !important; --display-plum-scale-6: var(--hue-plum) !important; --display-plum-scale-7: color-mix(in srgb, var(--hue-plum) 80%, var(--gruv-fg0)) !important; --display-plum-scale-8: color-mix(in srgb, var(--hue-plum) 62%, var(--gruv-fg0)) !important; --display-plum-scale-9: color-mix(in srgb, var(--hue-plum) 45%, var(--gruv-fg0)) !important;
+		--data-plum-color-emphasis: var(--hue-plum-d) !important; --data-plum-color-muted: color-mix(in srgb, var(--hue-plum-d) 25%, var(--gruv-bg0_h)) !important;
+		/* pink */
+		--label-pink-fgColor-rest: color-mix(in srgb, var(--hue-pink) 75%, var(--gruv-fg0)) !important; --label-pink-fgColor-hover: color-mix(in srgb, var(--hue-pink) 65%, var(--gruv-fg0)) !important; --label-pink-fgColor-active: color-mix(in srgb, var(--hue-pink) 55%, var(--gruv-fg0)) !important; --label-pink-bgColor-rest: color-mix(in srgb, var(--hue-pink) 12%, var(--gruv-bg0)) !important; --label-pink-bgColor-hover: color-mix(in srgb, var(--hue-pink) 18%, var(--gruv-bg0)) !important; --label-pink-bgColor-active: color-mix(in srgb, var(--hue-pink) 24%, var(--gruv-bg0)) !important;
+		--display-pink-fgColor: color-mix(in srgb, var(--hue-pink) 75%, var(--gruv-fg0)) !important; --display-pink-bgColor-muted: color-mix(in srgb, var(--hue-pink) 12%, var(--gruv-bg0)) !important; --display-pink-borderColor-muted: color-mix(in srgb, var(--hue-pink) 28%, var(--gruv-bg0)) !important; --display-pink-bgColor-emphasis: var(--hue-pink) !important; --display-pink-borderColor-emphasis: var(--hue-pink) !important;
+		--display-pink-scale-0: color-mix(in srgb, var(--hue-pink-d) 12%, var(--gruv-bg0_h)) !important; --display-pink-scale-1: color-mix(in srgb, var(--hue-pink-d) 20%, var(--gruv-bg0_h)) !important; --display-pink-scale-2: color-mix(in srgb, var(--hue-pink-d) 32%, var(--gruv-bg0_h)) !important; --display-pink-scale-3: color-mix(in srgb, var(--hue-pink-d) 45%, var(--gruv-bg0_h)) !important; --display-pink-scale-4: color-mix(in srgb, var(--hue-pink-d) 60%, var(--gruv-bg0_h)) !important; --display-pink-scale-5: color-mix(in srgb, var(--hue-pink-d) 80%, var(--gruv-bg0_h)) !important; --display-pink-scale-6: var(--hue-pink) !important; --display-pink-scale-7: color-mix(in srgb, var(--hue-pink) 80%, var(--gruv-fg0)) !important; --display-pink-scale-8: color-mix(in srgb, var(--hue-pink) 62%, var(--gruv-fg0)) !important; --display-pink-scale-9: color-mix(in srgb, var(--hue-pink) 45%, var(--gruv-fg0)) !important;
+		--data-pink-color-emphasis: var(--hue-pink-d) !important; --data-pink-color-muted: color-mix(in srgb, var(--hue-pink-d) 25%, var(--gruv-bg0_h)) !important;
+		/* gray */
+		--label-gray-fgColor-rest: color-mix(in srgb, var(--hue-gray) 75%, var(--gruv-fg0)) !important; --label-gray-fgColor-hover: color-mix(in srgb, var(--hue-gray) 65%, var(--gruv-fg0)) !important; --label-gray-fgColor-active: color-mix(in srgb, var(--hue-gray) 55%, var(--gruv-fg0)) !important; --label-gray-bgColor-rest: color-mix(in srgb, var(--hue-gray) 12%, var(--gruv-bg0)) !important; --label-gray-bgColor-hover: color-mix(in srgb, var(--hue-gray) 18%, var(--gruv-bg0)) !important; --label-gray-bgColor-active: color-mix(in srgb, var(--hue-gray) 24%, var(--gruv-bg0)) !important;
+		--display-gray-fgColor: color-mix(in srgb, var(--hue-gray) 75%, var(--gruv-fg0)) !important; --display-gray-bgColor-muted: color-mix(in srgb, var(--hue-gray) 12%, var(--gruv-bg0)) !important; --display-gray-borderColor-muted: color-mix(in srgb, var(--hue-gray) 28%, var(--gruv-bg0)) !important; --display-gray-bgColor-emphasis: var(--hue-gray) !important; --display-gray-borderColor-emphasis: var(--hue-gray) !important;
+		--display-gray-scale-0: color-mix(in srgb, var(--hue-gray-d) 12%, var(--gruv-bg0_h)) !important; --display-gray-scale-1: color-mix(in srgb, var(--hue-gray-d) 20%, var(--gruv-bg0_h)) !important; --display-gray-scale-2: color-mix(in srgb, var(--hue-gray-d) 32%, var(--gruv-bg0_h)) !important; --display-gray-scale-3: color-mix(in srgb, var(--hue-gray-d) 45%, var(--gruv-bg0_h)) !important; --display-gray-scale-4: color-mix(in srgb, var(--hue-gray-d) 60%, var(--gruv-bg0_h)) !important; --display-gray-scale-5: color-mix(in srgb, var(--hue-gray-d) 80%, var(--gruv-bg0_h)) !important; --display-gray-scale-6: var(--hue-gray) !important; --display-gray-scale-7: color-mix(in srgb, var(--hue-gray) 80%, var(--gruv-fg0)) !important; --display-gray-scale-8: color-mix(in srgb, var(--hue-gray) 62%, var(--gruv-fg0)) !important; --display-gray-scale-9: color-mix(in srgb, var(--hue-gray) 45%, var(--gruv-fg0)) !important;
+		--data-gray-color-emphasis: var(--hue-gray-d) !important; --data-gray-color-muted: color-mix(in srgb, var(--hue-gray-d) 25%, var(--gruv-bg0_h)) !important;
 	}
 
-	.notification-indicator span {
-		background-image: linear-gradient(var(--gruv-purple-dark) , var(--gruv-purple-light) ) !important;
+	/* Small tweaks */
+
+	* {
+		scrollbar-color: #a8998475 var(--gruv-bg1);
 	}
 
-	.traffic-graph path.unique, .uniques-graph .axis.x .tick:last-child line {
-		stroke: var(--gruv-red-light) !important;
+	/* the progress bar at the top of the page when it's loading, blue by default */
+	.turbo-progress-bar {
+		background-color: var(--gruv-green-light) !important;
 	}
 
-	.uniques circle {
-		fill: var(--gruv-red-light) !important;
-	}
-
-	/* More misc. stuff */
-	[data-color-mode="light"][data-light-theme="dark"],
-	[data-color-mode="dark"][data-dark-theme="dark"]
-	{
-		--color-scale-black: var(--gruv-bg0_h) !important;
-		--color-scale-white: var(--gruv-fg0) !important;
-		--color-scale-gray-0: var(--gruv-fg0) !important;
-	}
-
-	.breadcrumb strong.final-path {
-		color: var(--color-fg-muted) !important;
+	/* search filters in the header search box, blue by default */
+	.header-search-button .pl-c1,
+	.header-search-button .pl-en {
+		color: var(--prettylights-syntax-constant) !important;
 	}
 
 	.Link--primary:hover {
@@ -254,73 +458,22 @@
 		color: var(--gruv-blue-dark) !important;
 	}
 
-	.feature-preview-indicator {
-		background: none;
-		background-color: var(--color-header-text) !important;
-	}
-
-	.SelectMenu-item {
-		border-bottom-color: var(--color-border-default) !important;
-	}
-
-	input[type="checkbox"] {
-		border-color: var(--gruv-bg2) !important;
-	}
-
-	.blob-num {
+	/* line numbers */
+	.blob-num,
+	.react-line-number,
+	[class*="diff-line-number"] {
 		color: var(--gruv-fg4) !important;
 	}
 
-	.blob-num:hover {
-		color: var(--color-accent-fg) !important;
+	.blob-num:hover,
+	.react-line-number:hover {
+		color: var(--fgColor-accent) !important;
 	}
 
-	/* Use the user's default monospace font. */
-	code {
-		font-family: monospace;
-		font-size: 0.8em;
-	}
-
-	/* New shit */
-
-	tr:has(h2) td, div[data-selector="repos-split-pane-content"] > div > div > div > div > div:has(nav), .edit-comment-hide {
-		background-color: var(--gruv-bg0) !important;
-	}
-
-	div[data-selector="repos-split-pane-content"] > div > div > div > div > div:has(nav) span, div[data-selector="repos-split-pane-content"] > div > div > div > div > div:has(nav) path {
-		color: var(--color-fg-default) !important;
-	}
-
-	span.TextInput-wrapper {
-		background-color: transparent !important;
-	}
-
-	.react-blob-header-edit-and-raw-actions button, .react-blob-header-edit-and-raw-actions a {
-		color: var(--color-fg-default) !important;
-		background-color: var(--gruv-bg0) !important;
-	}
-
-	.octicon-file-directory-fill, #file-name-id, span[class*="TreeView-item-content-text"],
-	.octicon-plus,
-	.octicon-triangle-down,
-	.octicon-sidebar-expand,
-	.octicon-sidebar-collapse,
-	.octicon-kebab-horizontal,
-	.octicon-history,
-	a[data-testid="avatar-icon-link"] ~ span a /* User name */ {
-		color: var(--color-fg-default) !important;
-	}
-
-	button[aria-current="false"] .segmentedControl-text {
-		color: var(--gruv-fg2) !important;
-	}
-
-	button[aria-current="true"] .segmentedControl-text {
-		color: var(--gruv-fg0) !important;
-	}
-
-	h2[class*="Heading__StyledHeading"] {
-		color: var(--color-accent-fg) !important;
+	/* coloured icons */
+	.octicon-file-directory-fill,
+	.octicon-file-directory-open-fill {
+		color: var(--gruv-fg1) !important;
 	}
 
 	.octicon-file {
@@ -339,494 +492,30 @@
 		color: var(--gruv-orange-light) !important;
 	}
 
-	a[data-testid="breadcrumbs-repo-link"] {
-		color: var(--gruv-aqua-light) !important;
+	/* sidebar headings */
+	[class*="sidebarSection"] h2,
+	[class*="sidebarSection"] h2 a,
+	.BorderGrid-cell h2,
+	.BorderGrid-cell h2 a {
+		color: var(--fgColor-accent) !important;
 	}
 
-	react-app[app-name="react-code-view"] h1, h2, p, ul {
-		color: var(--color-fg-default)
-	}
-
-	.Label {
-		border: 2px dotted var(--gruv-bg3);
-		border-radius: 2px;
-		color: var(--gruv-yellow-dark);
+	/* labels */
+	.Label,
+	[class*="prc-Label-Label"] {
+		border: 2px dotted var(--gruv-bg3) !important;
+		border-radius: 2px !important;
+		color: var(--gruv-yellow-dark) !important;
 		font-weight: bold;
 	}
-}
 
-@-moz-document url-prefix("https://github.com/"), url-prefix("https://gist.github.com") {
-	:root
-	{
-		--color-calendar-graph-day-border: transparent !important;
-		--color-calendar-graph-day-L1-bg: #365237 !important;
-		--color-calendar-graph-day-L2-bg: #476b48 !important;
-		--color-calendar-graph-day-L3-bg: #578459 !important;
-		--color-calendar-graph-day-L4-bg: #689d6a !important;
-		--color-calendar-graph-day-L1-border: transparent !important;
-		--color-calendar-graph-day-L2-border: transparent !important;
-		--color-calendar-graph-day-L3-border: transparent !important;
-		--color-calendar-graph-day-L4-border: transparent !important;
-		--color-canvas-default-transparent: #83a59800 !important;
-		--color-page-header-bg: #1d2021 !important;
-		--color-marketing-icon-primary: #7dbe80 !important;
-		--color-marketing-icon-secondary: #548056 !important;
-		--color-diff-blob-addition-num-text: #d5c7a3 !important;
-		--color-diff-blob-addition-fg: #d5c7a3 !important;
-		--color-diff-blob-addition-num-bg: #c8c9544d !important;
-		--color-diff-blob-addition-line-bg: #b6b74926 !important;
-		--color-diff-blob-addition-word-bg: #b6b74966 !important;
-		--color-diff-blob-deletion-num-text: #d5c7a3 !important;
-		--color-diff-blob-deletion-fg: #d5c7a3 !important;
-		--color-diff-blob-deletion-num-bg: #fb49344d !important;
-		--color-diff-blob-deletion-line-bg: #fb493426 !important;
-		--color-diff-blob-deletion-word-bg: #fb493466 !important;
-		--color-diff-blob-hunk-num-bg: #d5c4a166 !important;
-		--color-diff-blob-expander-icon: #aa9f84 !important;
-		--color-diff-blob-selected-line-highlight-mix-blend-mode: screen !important;
-		--color-diffstat-deletion-border: #bdae931a !important;
-		--color-diffstat-addition-border: #bdae931a !important;
-		--color-diffstat-addition-bg: #c8c954 !important;
-		--color-search-keyword-hl: #c6922266 !important;
-		--color-prettylights-syntax-comment: #aa9f84 !important;
-		--color-prettylights-syntax-constant: #7dbe80 !important;
-		--color-prettylights-syntax-entity: #d3869b !important;
-		--color-prettylights-syntax-storage-modifier-import: #d5c7a3 !important;
-		--color-prettylights-syntax-entity-tag: #ebed6a !important;
-		--color-prettylights-syntax-keyword: #fb4934 !important;
-		--color-prettylights-syntax-string: #8ec07c !important;
-		--color-prettylights-syntax-variable: #fe8019 !important;
-		--color-prettylights-syntax-brackethighlighter-unmatched: #fb4934 !important;
-		--color-prettylights-syntax-invalid-illegal-text: #ebdbb2 !important;
-		--color-prettylights-syntax-invalid-illegal-bg: #922323 !important;
-		--color-prettylights-syntax-carriage-return-text: #ebdbb2 !important;
-		--color-prettylights-syntax-carriage-return-bg: #ad2e2c !important;
-		--color-prettylights-syntax-string-regexp: #ebed6a !important;
-		--color-prettylights-syntax-markup-list: #fabd2f !important;
-		--color-prettylights-syntax-markup-heading: #548056 !important;
-		--color-prettylights-syntax-markup-italic: #d5c7a3 !important;
-		--color-prettylights-syntax-markup-bold: #d5c7a3 !important;
-		--color-prettylights-syntax-markup-deleted-text: #ffd8d3 !important;
-		--color-prettylights-syntax-markup-deleted-bg: #78191b !important;
-		--color-prettylights-syntax-markup-inserted-text: #fdff75 !important;
-		--color-prettylights-syntax-markup-inserted-bg: #6f701e !important;
-		--color-prettylights-syntax-markup-changed-text: #ffddb0 !important;
-		--color-prettylights-syntax-markup-changed-bg: #662f0e !important;
-		--color-prettylights-syntax-markup-ignored-text: #d5c7a3 !important;
-		--color-prettylights-syntax-markup-ignored-bg: #4b714c !important;
-		--color-prettylights-syntax-meta-diff-range: #d3869b !important;
-		--color-prettylights-syntax-brackethighlighter-angle: #aa9f84 !important;
-		--color-prettylights-syntax-sublimelinter-gutter-mark: #7f7865 !important;
-		--color-prettylights-syntax-constant-other-reference-link: #93de95 !important;
-		--color-codemirror-text: #d5c7a3 !important;
-		--color-codemirror-bg: #1d2021 !important;
-		--color-codemirror-gutters-bg: #1d2021 !important;
-		--color-codemirror-guttermarker-text: #1d2021 !important;
-		--color-codemirror-guttermarker-subtle-text: #696353 !important;
-		--color-codemirror-linenumber-text: #aa9f84 !important;
-		--color-codemirror-cursor: #d5c7a3 !important;
-		--color-codemirror-selection-bg: #d5c4a166 !important;
-		--color-codemirror-activeline-bg: #7d73651a !important;
-		--color-codemirror-matchingbracket-text: #d5c7a3 !important;
-		--color-codemirror-lines-bg: #1d2021 !important;
-		--color-codemirror-syntax-comment: #aa9f84 !important;
-		--color-codemirror-syntax-constant: #7dbe80 !important;
-		--color-codemirror-syntax-entity: #d3869b !important;
-		--color-codemirror-syntax-keyword: #fb4934 !important;
-		--color-codemirror-syntax-storage: #fb4934 !important;
-		--color-codemirror-syntax-string: #93de95 !important;
-		--color-codemirror-syntax-support: #7dbe80 !important;
-		--color-codemirror-syntax-variable: #fe8019 !important;
-		--color-checks-bg: #353330 !important;
-		--color-checks-run-border-width: 1px !important;
-		--color-checks-container-border-width: 1px !important;
-		--color-checks-text-primary: #d5c7a3 !important;
-		--color-checks-text-secondary: #aa9f84 !important;
-		--color-checks-text-link: #689d6a !important;
-		--color-checks-btn-icon: #aa9f84 !important;
-		--color-checks-btn-hover-icon: #d5c7a3 !important;
-		--color-checks-btn-hover-bg: #7d73651a !important;
-		--color-checks-input-text: #aa9f84 !important;
-		--color-checks-input-placeholder-text: #696353 !important;
-		--color-checks-input-focus-text: #d5c7a3 !important;
-		--color-checks-input-bg: #3e3c37 !important;
-		--color-checks-donut-error: #fb4934 !important;
-		--color-checks-donut-pending: #c69222 !important;
-		--color-checks-donut-success: #b6b749 !important;
-		--color-checks-donut-neutral: #aa9f84 !important;
-		--color-checks-dropdown-text: #d5c7a3 !important;
-		--color-checks-dropdown-bg: #3e3c37 !important;
-		--color-checks-dropdown-border: #696456 !important;
-		--color-checks-dropdown-shadow: #1d20214d !important;
-		--color-checks-dropdown-hover-text: #d5c7a3 !important;
-		--color-checks-dropdown-hover-bg: #7d73651a !important;
-		--color-checks-dropdown-btn-hover-text: #d5c7a3 !important;
-		--color-checks-dropdown-btn-hover-bg: #7d73651a !important;
-		--color-checks-scrollbar-thumb-bg: #7d736566 !important;
-		--color-checks-header-label-text: #aa9f84 !important;
-		--color-checks-header-label-open-text: #d5c7a3 !important;
-		--color-checks-header-border: #535047 !important;
-		--color-checks-header-icon: #aa9f84 !important;
-		--color-checks-line-text: #aa9f84 !important;
-		--color-checks-line-num-text: #696353 !important;
-		--color-checks-line-timestamp-text: #696353 !important;
-		--color-checks-line-hover-bg: #7d73651a !important;
-		--color-checks-line-selected-bg: #d5c4a126 !important;
-		--color-checks-line-selected-num-text: #689d6a !important;
-		--color-checks-line-dt-fm-text: #ebdbb2 !important;
-		--color-checks-line-dt-fm-bg: #936714 !important;
-		--color-checks-gate-bg: #ac7d1b26 !important;
-		--color-checks-gate-text: #aa9f84 !important;
-		--color-checks-gate-waiting-text: #c69222 !important;
-		--color-checks-step-header-open-bg: #3e3c37 !important;
-		--color-checks-step-error-text: #fb4934 !important;
-		--color-checks-step-warning-text: #c69222 !important;
-		--color-checks-logline-text: #aa9f84 !important;
-		--color-checks-logline-num-text: #696353 !important;
-		--color-checks-logline-debug-text: #a6698a !important;
-		--color-checks-logline-error-text: #aa9f84 !important;
-		--color-checks-logline-error-num-text: #696353 !important;
-		--color-checks-logline-error-bg: #fb493426 !important;
-		--color-checks-logline-warning-text: #aa9f84 !important;
-		--color-checks-logline-warning-num-text: #c69222 !important;
-		--color-checks-logline-warning-bg: #ac7d1b26 !important;
-		--color-checks-logline-command-text: #689d6a !important;
-		--color-checks-logline-section-text: #c8c954 !important;
-		--color-checks-ansi-black: #1d2021 !important;
-		--color-checks-ansi-black-bright: #3e3c37 !important;
-		--color-checks-ansi-white: #c0b393 !important;
-		--color-checks-ansi-white-bright: #c0b393 !important;
-		--color-checks-ansi-gray: #696353 !important;
-		--color-checks-ansi-red: #fb4934 !important;
-		--color-checks-ansi-red-bright: #ff938a !important;
-		--color-checks-ansi-green: #c8c954 !important;
-		--color-checks-ansi-green-bright: #d9db5f !important;
-		--color-checks-ansi-yellow: #c69222 !important;
-		--color-checks-ansi-yellow-bright: #e0a828 !important;
-		--color-checks-ansi-blue: #689d6a !important;
-		--color-checks-ansi-blue-bright: #7dbe80 !important;
-		--color-checks-ansi-magenta: #bc7893 !important;
-		--color-checks-ansi-magenta-bright: #d3869b !important;
-		--color-checks-ansi-cyan: #76e3ea !important;
-		--color-checks-ansi-cyan-bright: #b3f0ff !important;
-		--color-project-header-bg: #1d2021 !important;
-		--color-project-sidebar-bg: #3e3c37 !important;
-		--color-project-gradient-in: #3e3c37 !important;
-		--color-project-gradient-out: #2d333b00 !important;
-		--color-mktg-btn-bg: #f6f8fa !important;
-		--color-mktg-btn-shadow-outline: #0000 0 0 0 1px inset !important;
-		--color-mktg-btn-shadow-focus: #0000 0 0 0 4px !important;
-		--color-mktg-btn-shadow-hover: 0 4px 7px #00000026, 0 100px 80px #ffffff05, 0 42px 33px #ffffff06, 0 22px 18px #ffffff07, 0 12px 10px #ffffff09, 0 7px 5px #ffffff0a, 0 3px 2px #ffffff12 !important; --color-mktg-btn-shadow-hover-muted: #fff 0 0 0 2px inset !important;
-		--color-avatar-bg: #bdae931a !important;
-		--color-avatar-border: #bdae931a !important;
-		--color-avatar-stack-fade: #696456 !important;
-		--color-avatar-stack-fade-more: #535047 !important;
-		--color-avatar-child-shadow: -2px -2px 0 #1d2021 !important;
-		--color-topic-tag-border: #0000 !important;
-		--color-counter-border: #0000 !important;
-		--color-select-menu-backdrop-border: #7f7865 !important;
-		--color-select-menu-tap-highlight: #444c5680 !important;
-		--color-select-menu-tap-focus-bg: #375438 !important;
-		--color-overlay-shadow: 0 0 0 1px #2b2b2b, 0 16px 32px #353330d9 !important;
-		--color-header-text: #bdae93b3 !important;
-		--color-header-bg: #3e3c37 !important;
-		--color-header-divider: #aa9f84 !important;
-		--color-header-logo: #ebdbb2 !important;
-		--color-header-search-bg: #1d2021 !important;
-		--color-header-search-border: #696456 !important;
-		--color-sidenav-selected-bg: #535047 !important;
-		--color-menu-bg-active: #3e3c37 !important;
-		--color-input-disabled-bg: #7d736500 !important;
-		--color-timeline-badge-bg: #535047 !important;
-		--color-ansi-black: #7f7865 !important;
-		--color-ansi-black-bright: #696353 !important;
-		--color-ansi-white: #c0b393 !important;
-		--color-ansi-white-bright: #ebdbb2 !important;
-		--color-ansi-gray: #696353 !important;
-		--color-ansi-red: #fb4934 !important;
-		--color-ansi-red-bright: #ff938a !important;
-		--color-ansi-green: #c8c954 !important;
-		--color-ansi-green-bright: #d9db5f !important;
-		--color-ansi-yellow: #c69222 !important;
-		--color-ansi-yellow-bright: #e0a828 !important;
-		--color-ansi-blue: #689d6a !important;
-		--color-ansi-blue-bright: #7dbe80 !important;
-		--color-ansi-magenta: #bc7893 !important;
-		--color-ansi-magenta-bright: #d3869b !important;
-		--color-ansi-cyan: #39c5cf !important;
-		--color-ansi-cyan-bright: #56d4dd !important;
-		--color-btn-text: #d5c7a3 !important;
-		--color-btn-bg: #535047 !important;
-		--color-btn-border: #bdae931a !important;
-		--color-btn-shadow: 0 0 transparent !important;
-		--color-btn-inset-shadow: 0 0 transparent !important;
-		--color-btn-hover-bg: #696456 !important;
-		--color-btn-hover-border: #aa9f84 !important;
-		--color-btn-active-bg: #504945 !important;
-		--color-btn-active-border: #696353 !important;
-		--color-btn-selected-bg: #3e3c37 !important;
-		--color-btn-focus-bg: #535047 !important;
-		--color-btn-focus-border: #aa9f84 !important;
-		--color-btn-focus-shadow: 0 0 0 3px #7683904d !important;
-		--color-btn-shadow-active: inset 0 0.15em 0.3em #35333026 !important;
-		--color-btn-shadow-input-focus: 0 0 0 0.2em #a899844d !important;
-		--color-btn-counter-bg: #696456 !important;
-		--color-btn-primary-text: #ffffff !important;
-		--color-btn-primary-bg: #a4a64f !important;
-		--color-btn-primary-border: #bdae931a !important;
-		--color-btn-primary-shadow: 0 0 transparent !important;
-		--color-btn-primary-inset-shadow: 0 0 transparent !important;
-		--color-btn-primary-hover-bg: #b6b749 !important;
-		--color-btn-primary-hover-border: #bdae931a !important;
-		--color-btn-primary-selected-bg: #a4a64f !important;
-		--color-btn-primary-selected-shadow: 0 0 transparent !important;
-		--color-btn-primary-disabled-text: #bdae9380 !important;
-		--color-btn-primary-disabled-bg: #a4a64f99 !important;
-		--color-btn-primary-disabled-border: #bdae931a !important;
-		--color-btn-primary-focus-bg: #a4a64f !important;
-		--color-btn-primary-focus-border: #bdae931a !important;
-		--color-btn-primary-focus-shadow: 0 0 0 3px #2ea44f66 !important;
-		--color-btn-primary-icon: #ebdbb2 !important;
-		--color-btn-primary-counter-bg: #bdae9333 !important;
-		--color-btn-outline-text: #689d6a !important;
-		--color-btn-outline-hover-text: #689d6a !important;
-		--color-btn-outline-hover-bg: #696456 !important;
-		--color-btn-outline-hover-border: #bdae931a !important;
-		--color-btn-outline-hover-shadow: 0 1px 0 #3533301a !important;
-		--color-btn-outline-hover-inset-shadow: inset 0 1px 0 #bdae9308 !important;
-		--color-btn-outline-hover-counter-bg: #bdae9333 !important;
-		--color-btn-outline-selected-text: #ebdbb2 !important;
-		--color-btn-outline-selected-bg: #416242 !important;
-		--color-btn-outline-selected-border: #bdae931a !important;
-		--color-btn-outline-selected-shadow: 0 0 transparent !important;
-		--color-btn-outline-disabled-text: #a8998429 !important;
-		--color-btn-outline-disabled-bg: #1d2021 !important;
-		--color-btn-outline-disabled-counter-bg: #316dca0d !important;
-		--color-btn-outline-focus-border: #bdae931a !important;
-		--color-btn-outline-focus-shadow: 0 0 0 3px #255ab266 !important;
-		--color-btn-outline-counter-bg: #316dca1a !important;
-		--color-btn-danger-text: #fb4934 !important;
-		--color-btn-danger-hover-text: #ebdbb2 !important;
-		--color-btn-danger-hover-bg: #cc241d !important;
-		--color-btn-danger-hover-border: #fb4934 !important;
-		--color-btn-danger-hover-shadow: 0 0 transparent !important;
-		--color-btn-danger-hover-inset-shadow: 0 0 transparent !important;
-		--color-btn-danger-hover-icon: #ebdbb2 !important;
-		--color-btn-danger-hover-counter-bg: #fff3 !important;
-		--color-btn-danger-selected-text: #ffffff !important;
-		--color-btn-danger-selected-bg: #ad2e2c !important;
-		--color-btn-danger-selected-border: #fb4934 !important;
-		--color-btn-danger-selected-shadow: 0 0 transparent !important;
-		--color-btn-danger-disabled-text: #fb493480 !important;
-		--color-btn-danger-disabled-bg: #1d2021 !important;
-		--color-btn-danger-disabled-counter-bg: #cc241d0d !important;
-		--color-btn-danger-focus-border: #fb4934 !important;
-		--color-btn-danger-focus-shadow: 0 0 0 3px #fb493466 !important;
-		--color-btn-danger-counter-bg: #cc241d1a !important;
-		--color-btn-danger-icon: #fb4934 !important;
-		--color-underlinenav-icon: #696353 !important;
-		--color-underlinenav-border-hover: #7d736566 !important;
-		--color-action-list-item-inline-divider: #444c567a !important;
-		--color-action-list-item-default-hover-bg: #a899841f !important;
-		--color-action-list-item-default-hover-border: #0000 !important;
-		--color-action-list-item-default-active-bg: #a8998433 !important;
-		--color-action-list-item-default-active-border: #0000 !important;
-		--color-action-list-item-default-selected-bg: #a8998414 !important;
-		--color-action-list-item-danger-hover-bg: #fb493429 !important;
-		--color-action-list-item-danger-active-bg: #fb49343d !important;
-		--color-action-list-item-danger-hover-text: #fb4934 !important;
-		--color-switch-track-bg: #353330 !important;
-		--color-switch-track-border: #696353 !important;
-		--color-switch-track-checked-bg: #316dca59 !important;
-		--color-switch-track-checked-hover-bg: #316dca80 !important;
-		--color-switch-track-checked-active-bg: #316dcaa6 !important;
-		--color-switch-track-checked-border: #689d6a !important;
-		--color-switch-knob-checked-bg: #548056 !important;
-		--color-switch-knob-checked-disabled-bg: #7f7865 !important;
-		--color-fg-default: #d5c7a3 !important;
-		--color-fg-muted: #aa9f84 !important;
-		--color-fg-subtle: #696353 !important;
-		--color-fg-on-emphasis: #ebdbb2 !important;
-		--color-canvas-default: #1d2021 !important;
-		--color-canvas-overlay: #3e3c37 !important;
-		--color-canvas-inset: #353330 !important;
-		--color-canvas-subtle: #3e3c37 !important;
-		--color-border-default: #696456 !important;
-		--color-border-muted: #535047 !important;
-		--color-border-subtle: #bdae931a !important;
-		--color-shadow-small: 0 0 transparent !important;
-		--color-shadow-medium: 0 3px 6px #1d2021 !important;
-		--color-shadow-large: 0 8px 24px #1d2021 !important;
-		--color-shadow-extra-large: 0 12px 48px #353330 !important;
-		--color-neutral-emphasis-plus: #696353 !important;
-		--color-neutral-emphasis: #696353 !important;
-		--color-neutral-muted: #7d736566 !important;
-		--color-neutral-subtle: #7d73651a !important;
-		--color-accent-fg: #689d6a !important;
-		--color-accent-emphasis: #548056 !important;
-		--color-accent-muted: #d5c4a166 !important;
-		--color-accent-subtle: #d5c4a126 !important;
-		--color-success-fg: #c8c954 !important;
-		--color-success-emphasis: #a4a64f !important;
-		--color-success-muted: #b6b74966 !important;
-		--color-success-subtle: #b6b74926 !important;
-		--color-attention-fg: #c69222 !important;
-		--color-attention-emphasis: #936714 !important;
-		--color-attention-muted: #ac7d1b66 !important;
-		--color-attention-subtle: #ac7d1b26 !important;
-		--color-severe-fg: #cb6515 !important;
-		--color-severe-emphasis: #b25713 !important;
-		--color-severe-muted: #cb651566 !important;
-		--color-severe-subtle: #cb651526 !important;
-		--color-danger-fg: #fb4934 !important;
-		--color-danger-emphasis: #cc241d !important;
-		--color-danger-muted: #fb493466 !important;
-		--color-danger-subtle: #fb493426 !important;
-		--color-open-fg: #c8c954 !important;
-		--color-open-emphasis: #a4a64f !important;
-		--color-open-muted: #b6b74966 !important;
-		--color-open-subtle: #b6b74926 !important;
-		--color-closed-fg: #fb4934 !important;
-		--color-closed-emphasis: #cc241d !important;
-		--color-closed-muted: #fb493466 !important;
-		--color-closed-subtle: #fb493426 !important;
-		--color-done-fg: #a6698a !important;
-		--color-done-emphasis: #8f5b82 !important;
-		--color-done-muted: #a6698a66 !important;
-		--color-done-subtle: #a6698a26 !important;
-		--color-sponsors-fg: #c96198 !important;
-		--color-sponsors-emphasis: #ae4c82 !important;
-		--color-sponsors-muted: #c9619866 !important;
-		--color-sponsors-subtle: #c9619826 !important;
-		--color-primer-fg-disabled: #7f7865 !important;
-		--color-primer-canvas-backdrop: #353330cc !important;
-		--color-primer-canvas-sticky: #22272ef2 !important;
-		--color-primer-border-active: #ec775c !important;
-		--color-primer-border-contrast: #bdae9333 !important;
-		--color-primer-shadow-highlight: 0 0 transparent !important;
-		--color-primer-shadow-inset: 0 0 transparent !important;
-		--color-primer-shadow-focus: 0 0 0 3px #375438 !important;
-		--color-scale-black: #353330 !important;
-		--color-scale-white: #ebdbb2 !important;
-		--color-scale-gray-0: #ebdbb2 !important;
-		--color-scale-gray-1: #d5c7a3 !important;
-		--color-scale-gray-2: #c0b393 !important;
-		--color-scale-gray-3: #aa9f84 !important;
-		--color-scale-gray-4: #696353 !important;
-		--color-scale-gray-5: #7f7865 !important;
-		--color-scale-gray-6: #696456 !important;
-		--color-scale-gray-7: #535047 !important;
-		--color-scale-gray-8: #3e3c37 !important;
-		--color-scale-gray-9: #1d2021 !important;
-		--color-scale-blue-0: #a8ffab !important;
-		--color-scale-blue-1: #93de95 !important;
-		--color-scale-blue-2: #7dbe80 !important;
-		--color-scale-blue-3: #689d6a !important;
-		--color-scale-blue-4: #5e8e60 !important;
-		--color-scale-blue-5: #548056 !important;
-		--color-scale-blue-6: #4b714c !important;
-		--color-scale-blue-7: #416242 !important;
-		--color-scale-blue-8: #375438 !important;
-		--color-scale-blue-9: #2d452e !important;
-		--color-scale-green-0: #fdff75 !important;
-		--color-scale-green-1: #ebed6a !important;
-		--color-scale-green-2: #d9db5f !important;
-		--color-scale-green-3: #c8c954 !important;
-		--color-scale-green-4: #b6b749 !important;
-		--color-scale-green-5: #a4a64f !important;
-		--color-scale-green-6: #929434 !important;
-		--color-scale-green-7: #818229 !important;
-		--color-scale-green-8: #6f701e !important;
-		--color-scale-green-9: #5d5e13 !important;
-		--color-scale-yellow-0: #fbe090 !important;
-		--color-scale-yellow-1: #fabd2f !important;
-		--color-scale-yellow-2: #e0a828 !important;
-		--color-scale-yellow-3: #c69222 !important;
-		--color-scale-yellow-4: #ac7d1b !important;
-		--color-scale-yellow-5: #936714 !important;
-		--color-scale-yellow-6: #79520d !important;
-		--color-scale-yellow-7: #6c4400 !important;
-		--color-scale-yellow-8: #593600 !important;
-		--color-scale-yellow-9: #452700 !important;
-		--color-scale-orange-0: #ffddb0 !important;
-		--color-scale-orange-1: #ffbc6f !important;
-		--color-scale-orange-2: #fe8019 !important;
-		--color-scale-orange-3: #e57217 !important;
-		--color-scale-orange-4: #cb6515 !important;
-		--color-scale-orange-5: #b25713 !important;
-		--color-scale-orange-6: #994a12 !important;
-		--color-scale-orange-7: #803c10 !important;
-		--color-scale-orange-8: #662f0e !important;
-		--color-scale-orange-9: #4d210c !important;
-		--color-scale-red-0: #ffd8d3 !important;
-		--color-scale-red-1: #fea89e !important;
-		--color-scale-red-2: #fc7969 !important;
-		--color-scale-red-3: #fb4934 !important;
-		--color-scale-red-4: #e13f2e !important;
-		--color-scale-red-5: #c63629 !important;
-		--color-scale-red-6: #ac2c23 !important;
-		--color-scale-red-7: #92221d !important;
-		--color-scale-red-8: #771918 !important;
-		--color-scale-red-9: #5d0f12 !important;
-		--color-scale-purple-0: #eedcff !important;
-		--color-scale-purple-1: #d3869b !important;
-		--color-scale-purple-2: #d3869b !important;
-		--color-scale-purple-3: #bc7893 !important;
-		--color-scale-purple-4: #a6698a !important;
-		--color-scale-purple-5: #8f5b82 !important;
-		--color-scale-purple-6: #794c79 !important;
-		--color-scale-purple-7: #623e71 !important;
-		--color-scale-purple-8: #4c2f68 !important;
-		--color-scale-purple-9: #352160 !important;
-		--color-scale-pink-0: #ffd7eb !important;
-		--color-scale-pink-1: #ffb3d8 !important;
-		--color-scale-pink-2: #fc8dc7 !important;
-		--color-scale-pink-3: #e275ad !important;
-		--color-scale-pink-4: #c96198 !important;
-		--color-scale-pink-5: #ae4c82 !important;
-		--color-scale-pink-6: #983b6e !important;
-		--color-scale-pink-7: #7e325a !important;
-		--color-scale-pink-8: #69264a !important;
-		--color-scale-pink-9: #551639 !important;
-		--color-scale-coral-0: #ffdacf !important;
-		--color-scale-coral-1: #ffb9a5 !important;
-		--color-scale-coral-2: #f79981 !important;
-		--color-scale-coral-3: #ec775c !important;
-		--color-scale-coral-4: #de5b41 !important;
-		--color-scale-coral-5: #c2442d !important;
-		--color-scale-coral-6: #a93524 !important;
-		--color-scale-coral-7: #8d291b !important;
-		--color-scale-coral-8: #771d13 !important;
-		--color-scale-coral-9: #5d1008 !important;
+	/* traffic graph */
+	.traffic-graph path.unique,
+	.uniques-graph .axis.x .tick:last-child line {
+		stroke: var(--gruv-red-light) !important;
 	}
 
-	*
-	{
-		scrollbar-color: #a8998475 #504945;
-	}
-
-	.feature-preview-indicator
-	{
-		background-image: linear-gradient(#83a598, #458588);
-	}
-
-	svg.mr-1 > path:nth-child(2)
-	{
-		fill: #6b6252 !important;
-	}
-
-	.dashboard-sidebar > div:nth-child(1) > div:nth-child(1) > h2:nth-child(1) > a:nth-child(1) > svg:nth-child(1) > path:nth-child(1)
-	{
-		fill: white;
-	}
-
-	div:nth-child(1) > svg:nth-child(1) > path:nth-child(1)
-	{
-		fill: #ebdbb2 !important;
-	}
-
-	/* the progress bar at the top of the page when it's loading, blue by default */
-	.turbo-progress-bar {
-		background-color: var(--gruv-green-light);
+	.uniques circle {
+		fill: var(--gruv-red-light) !important;
 	}
 }
